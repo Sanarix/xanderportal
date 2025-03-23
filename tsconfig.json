@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
-    "target": "es5",
     "lib": [
       "dom",
       "dom.iterable",
-      "esnext"
+      "esnext",
+      "es6"
     ],
     "allowJs": true,
     "skipLibCheck": true,
@@ -18,7 +18,43 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "target": "es2017",
+    "types": [
+      "@testing-library/jest-dom",
+      "@testing-library/react",
+      "jest",
+      "node",
+    ],
+    "paths": {
+      "mocks/*": [
+        "src/mocks/*"
+      ],
+      "app/*": [
+        "src/app/*"
+      ],
+      "assets/*": [
+        "src/assets/*"
+      ],
+      "constants/*": [
+        "src/constants/*"
+      ],
+      "components/*": [
+        "src/components/*"
+      ],
+      "types/*": [
+        "src/types/*"
+      ],
+      "utils/*": [
+        "src/utils/*"
+      ],
+      "pages/*": [
+        "src/pages/*"
+      ],
+      "api/*": [
+        "src/api/*"
+      ]
+    }
   },
   "include": [
     "src"
