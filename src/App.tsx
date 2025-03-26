@@ -58,7 +58,7 @@ function App() {
         </Modal>
       )}
       <BrowserRouter>
-        <Header user={user} setIsAuth={setIsAuth} setIsAdmin={setIsAdmin} isAdmin={isAdmin} />
+        <Header isUser={isUser} user={user} setIsAuth={setIsAuth} setIsAdmin={setIsAdmin} isAdmin={isAdmin} />
         {/* <SubHeader isUser={isUser} isAdmin={isAdmin} /> */}
         <Routes>
           <Route element={isUser ? <Main /> : <LogIn setIsAuth={setIsAuth} />}>
