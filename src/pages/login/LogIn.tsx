@@ -11,6 +11,7 @@ import { styled } from '@mui/material/styles';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { SERVER_URL } from '../../constants';
+import { LoginProps } from './Login.types';
 
 const Card = styled(MuiCard)(({ theme }) => ({
   display: 'flex',
@@ -50,7 +51,7 @@ const LogInContainer = styled(Stack)(({ theme }) => ({
   },
 }));
 
-export function LogIn() {
+export function LogIn({ setIsAuth }: LoginProps) {
   const [loginError, setLoginError] = useState(false);
   const [loginErrorMessage, setLoginErrorMessage] = useState('');
   const [passwordError, setPasswordError] = useState(false);
@@ -76,7 +77,7 @@ export function LogIn() {
     })
       .then((res) => res.json())
       .then((res) => {
-        // setIsAuth(res.isAuth);
+        setIsAuth(res.isAuth);
         const currentUser = {
           userId: res.user.id,
           userName: res.user.userName,

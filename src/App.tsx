@@ -1,15 +1,16 @@
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useState, useEffect, createContext } from 'react';
+import { ModalContextProps, IUser } from './types';
 import { SERVER_URL } from './constants';
-import { IUser } from './types';
-import { LogIn, Main, Report, Payments, Settings, AdminHomePage, WorkerHomePage } from './pages';
+import { LogIn, Main, Report, Payments, Settings, AdminHomePage, WorkerHomePage, Notifications } from './pages';
+import { Header, Modal } from './components';
 
-// const ModalContext = createContext(null);
+const ModalContext = createContext<ModalContextProps>({});
 
 function App() {
   const user: IUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
-  const [isUser, setIsAuth] = useState(user || false);
+  const [isUser, setIsAuth] = useState(!!user || false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [isModalActive, setModalActive] = useState(false);
   const [modalBody, setModalBody] = useState(<></>);
@@ -32,8 +33,8 @@ function App() {
             if (!res.errorMessage) {
               setIsAdmin(res.isAdmin);
             } else {
-              alert(res.errorMessage);
               localStorage.removeItem('currentUser');
+              setIsAuth(false);
             }
           });
       } catch (e) {
@@ -43,21 +44,34 @@ function App() {
   }, [user]);
 
   return (
-    // <ModalContext.Provider value={{ setModalActive, setModalBody }}>
-    <BrowserRouter>
-      <Routes>
-        <Route element={isUser ? <Main /> : <LogIn setIsAuth={setIsAuth} />}>
-          <Route path="/" element={isAdmin && user ? <AdminHomePage /> : <WorkerHomePage user={user} />} />
-          <Route path="work" element={<Work />} />
-          <Route path="report" element={<Report />} />
-          <Route path="payments" element={<Payments />} />
-          <Route path="notifications" element={<Notifications />} />
-          <Route path="settings" element={<Settings />} />
-        </Route>
-        <Route path="/" element={<LogIn />}></Route>
-      </Routes>
-    </BrowserRouter>
-    // </ModalContext.Provider>
+    <ModalContext.Provider value={{ setModalActive, setModalBody }}>
+      {isModalActive && (
+        <Modal
+          onClose={() => {
+            setModalActive(false);
+          }}
+          clearModalBody={() => {
+            setModalBody(<></>);
+          }}
+          title="">
+          {modalBody}
+        </Modal>
+      )}
+      <BrowserRouter>
+        <Header user={user} setIsAuth={setIsAuth} setIsAdmin={setIsAdmin} isAdmin={isAdmin} />
+        {/* <SubHeader isUser={isUser} isAdmin={isAdmin} /> */}
+        <Routes>
+          <Route element={isUser ? <Main /> : <LogIn setIsAuth={setIsAuth} />}>
+            <Route path="/" element={isAdmin && user ? <AdminHomePage /> : <WorkerHomePage user={user} />} />
+            {/* <Route path="work" element={<Work />} /> */}
+            <Route path="report" element={<Report />} />
+            <Route path="payments" element={<Payments />} />
+            <Route path="notifications" element={<Notifications />} />
+            <Route path="settings" element={<Settings />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ModalContext.Provider>
   );
 }
 
