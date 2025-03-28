@@ -1,8 +1,9 @@
-import { Box } from '@mui/material';
+import { Container } from '@mui/material';
+import { Outlet } from 'react-router-dom';
 export function Main() {
   return (
-    <Box>
-      <h1>mainPage</h1>
-    </Box>
+    <Container>
+      <Outlet />
+    </Container>
   );
 }
