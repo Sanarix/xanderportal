@@ -1,5 +1,5 @@
 import { Container, Button, Stack, styled } from '@mui/material';
-import { NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 export function AdminNavButtons() {
   const NavButton = styled(Button)({
     color: 'white',
@@ -11,22 +11,34 @@ export function AdminNavButtons() {
         <Container>
           <Stack direction="row" sx={{ justifyContent: 'space-around', alignItems: 'center' }}>
             <NavButton variant="contained">
-              <NavLink to={'/'}>Главная</NavLink>
+              <Link className={'nav-button nav-link'} to={'/'}>
+                Главная
+              </Link>
             </NavButton>
             <NavButton>
-              <NavLink to={'/work'}>Работа</NavLink>
+              <Link className={'nav-button nav-link'} to={'/work'}>
+                Работа
+              </Link>
             </NavButton>
             <NavButton>
-              <NavLink to={'./report'}>Отчёт</NavLink>
+              <Link className={'nav-button nav-link'} to={'./report'}>
+                Отчёт
+              </Link>
             </NavButton>
             <NavButton>
-              <NavLink to={'./payments'}>Выплаты</NavLink>
+              <Link className={'nav-button nav-link'} to={'./payments'}>
+                Выплаты
+              </Link>
             </NavButton>
             <NavButton>
-              <NavLink to={'./notifications'}>Уведомления</NavLink>
+              <Link className={'nav-button nav-link'} to={'./notifications'}>
+                Уведомления
+              </Link>
             </NavButton>
             <NavButton>
-              <NavLink to={'./settings'}>Настройки</NavLink>
+              <Link className={'nav-button nav-link'} to={'./settings'}>
+                Настройки
+              </Link>
             </NavButton>
           </Stack>
         </Container>
