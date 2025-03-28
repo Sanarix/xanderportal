@@ -1,4 +1,8 @@
 import { useState, useEffect } from 'react';
+import Snackbar, { SnackbarCloseReason } from '@mui/material/Snackbar';
+import IconButton from '@mui/material/IconButton';
+import { Button } from '@mui/material';
+import CloseIcon from '@mui/icons-material/Close';
 import { getProducts } from '../../../functions/getProducts';
 import { SERVER_URL } from '../../../constants/server';
 import { AddWorkModalProps } from './AddWorkModal.types';
@@ -9,8 +13,33 @@ interface IProduct {
   price: number;
 }
 
-export function AddWorkModal({ user }: AddWorkModalProps) {
+export function AddWorkModal({ setModalActive, user }: AddWorkModalProps) {
   const [products, setProducts] = useState([]);
+  const [openSnack, setOpenSnack] = useState(false);
+
+  const handleClick = () => {
+    setOpenSnack(true);
+  };
+
+  const handleClose = (event: React.SyntheticEvent | Event, reason?: SnackbarCloseReason) => {
+    if (reason === 'clickaway') {
+      return;
+    }
+
+    setOpenSnack(false);
+  };
+
+  const action = (
+    <>
+      <Button color="secondary" size="small" onClick={handleClose}>
+        UNDO
+      </Button>
+      <IconButton size="small" aria-label="close" color="inherit" onClick={handleClose}>
+        <CloseIcon fontSize="small" />
+      </IconButton>
+    </>
+  );
+
   // const [addictedProduct, setAddictedProduct] = useState({});
   useEffect(() => {
     getProducts()
@@ -22,6 +51,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
 
   function addWork(e: any) {
     e.preventDefault();
+    handleClick();
     const target = e.target;
     const product_id = target.productName[target.productName.selectedIndex].getAttribute('data-id');
     const price = target.productName[target.productName.selectedIndex].getAttribute('data-price');
@@ -39,6 +69,8 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(product),
+    }).then(() => {
+      setModalActive(false);
     });
   }
 
@@ -60,6 +92,13 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
         <input name="quantity" type="text" placeholder="Количество" />
         <button type="submit">Добавить</button>
       </form>
+      <Snackbar
+        open={openSnack}
+        autoHideDuration={6000}
+        onClose={handleClose}
+        message="Note archived"
+        action={action}
+      />
     </>
   );
 }

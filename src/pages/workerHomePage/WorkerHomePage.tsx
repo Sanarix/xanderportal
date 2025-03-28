@@ -12,7 +12,7 @@ export function WorkerHomePage({ user }: WorkerHomePageProps) {
         <button
           onClick={() => {
             if (setModalBody && setModalActive) {
-              setModalBody(<AddWorkModal user={user} />);
+              setModalBody(<AddWorkModal setModalActive={setModalActive} user={user} />);
               setModalActive(true);
             }
           }}>

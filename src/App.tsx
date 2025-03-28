@@ -59,7 +59,6 @@ function App() {
       )}
       <BrowserRouter>
         <Header isUser={isUser} user={user} setIsAuth={setIsAuth} setIsAdmin={setIsAdmin} isAdmin={isAdmin} />
-        {/* <SubHeader isUser={isUser} isAdmin={isAdmin} /> */}
         <Routes>
           <Route element={isUser ? <Main /> : <LogIn setIsAuth={setIsAuth} />}>
             <Route path="/" element={isAdmin && user ? <AdminHomePage /> : <WorkerHomePage user={user} />} />
