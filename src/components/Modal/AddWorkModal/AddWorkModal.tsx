@@ -92,13 +92,7 @@ export function AddWorkModal({ setModalActive, user }: AddWorkModalProps) {
         <input name="quantity" type="text" placeholder="Количество" />
         <button type="submit">Добавить</button>
       </form>
-      <Snackbar
-        open={openSnack}
-        autoHideDuration={6000}
-        onClose={handleClose}
-        message="Note archived"
-        action={action}
-      />
+      <Snackbar open={openSnack} autoHideDuration={4000} onClose={handleClose} message="Сохранено" action={action} />
     </>
   );
 }
