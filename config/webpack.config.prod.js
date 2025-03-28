@@ -2,7 +2,7 @@ process.env.NODE_ENV = 'production';
 
 const { merge } = require('webpack-merge');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const { ESBuildMinifyPlugin } = require('esbuild-loader');
+const { EsbuildPlugin } = require('esbuild-loader');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 const ImageMinimizerPlugin = require('image-minimizer-webpack-plugin');
 const BaseConfig = require('./webpack.config');
@@ -20,8 +20,8 @@ const prodWebpackConfig = merge(BaseConfig, {
   optimization: {
     minimize: true,
     minimizer: [
-      new ESBuildMinifyPlugin({
-        target: 'es2015',
+      new EsbuildPlugin({
+        target: 'es2017',
         minify: true,
         sourcemap: true,
       }),
