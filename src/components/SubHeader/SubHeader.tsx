@@ -4,7 +4,7 @@ import { SubHeaderProps } from './SubHeader.types';
 
 export function SubHeader({ isUser, isAdmin }: SubHeaderProps) {
   return isUser ? (
-    <Box>
+    <Box sx={{ mb: '1em' }}>
       <NavButtons isAdmin={isAdmin}></NavButtons>
     </Box>
   ) : (
