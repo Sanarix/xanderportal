@@ -12,35 +12,6 @@ export function WorkerHomePage({ user }: WorkerHomePageProps) {
     setModalBody(() => <AddWorkModal user={user}></AddWorkModal>);
     handleModalOpen();
   }
-
-  // function handleModalOpen() {
-  //   if (setModalActive && setModalBody) {
-  //     setModalBody(<AddWorkModal setModalActive={setModalActive} user={user} />);
-  //     setModalActive(true);
-  //   }
-  // }
-  // return (
-  //   <>
-  //     <div>
-  //       {/* <button
-  //         onClick={() => {
-  //           if (setModalBody && setModalActive) {
-  //             setModalBody(<AddWorkModal setModalActive={setModalActive} user={user} />);
-  //             setModalActive(true);
-  //           }
-  //         }}>
-  //         Добавить выполненую работу
-  //       </button> */}
-  //       <Fab
-  //         color="primary"
-  //         aria-label="add"
-  //         sx={{ position: 'fixed', top: '90%', left: '95%' }}
-  //         onClick={handleModalOpen}>
-  //         <AddIcon />
-  //       </Fab>
-  //     </div>
-  //   </>
-  // );
   return (
     <div>
       <Fab color="primary" aria-label="add" sx={{ position: 'fixed', top: '90%', left: '95%' }} onClick={handleOpen}>
