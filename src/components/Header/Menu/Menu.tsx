@@ -19,7 +19,7 @@ export function Menu({ isAdmin }: MenuProps) {
 
   return (
     <div>
-      <MenuIcon onClick={toggleDrawer(true)} />
+      <MenuIcon sx={{ cursor: 'pointer' }} onClick={toggleDrawer(true)} />
       <Drawer open={open} onClose={toggleDrawer(false)}>
         {DrawerList}
       </Drawer>
