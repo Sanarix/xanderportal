@@ -1,19 +1,42 @@
-import { Container, Stack } from '@mui/material';
-import { NavButton } from '../NavButton';
+import { List, ListItem, ListItemButton } from '@mui/material';
+import { Link } from 'react-router';
 export function AdminNavButtons() {
   return (
     <>
       <nav className="admin-nav">
-        <Container>
-          <Stack direction="row" sx={{ justifyContent: 'space-around', alignItems: 'center' }}>
-            <NavButton to={'/'}>Главная</NavButton>
-            <NavButton to={'/work'}>Работа</NavButton>
-            <NavButton to={'./report'}>Отчёт</NavButton>
-            <NavButton to={'./payments'}>Выплаты</NavButton>
-            <NavButton to={'./notifications'}>Уведомления</NavButton>
-            <NavButton to={'./settings'}>Настройки</NavButton>
-          </Stack>
-        </Container>
+        <List>
+          <ListItem>
+            <ListItemButton>
+              <Link to="/">Главная</Link>
+              {/* <NavButton to={'/'}>Главная</NavButton> */}
+            </ListItemButton>
+          </ListItem>
+          <ListItem>
+            <ListItemButton>
+              <Link to="/work">Работа</Link>
+            </ListItemButton>
+          </ListItem>
+          <ListItem>
+            <ListItemButton>
+              <Link to="/report">Отчёт</Link>
+            </ListItemButton>
+          </ListItem>
+          <ListItem>
+            <ListItemButton>
+              <Link to="/payments">Выплаты</Link>
+            </ListItemButton>
+          </ListItem>
+          <ListItem>
+            <ListItemButton>
+              <Link to="/settings">Настройки</Link>
+            </ListItemButton>
+          </ListItem>
+          <ListItem>
+            <ListItemButton>
+              <Link to="/work">Работа</Link>
+            </ListItemButton>
+          </ListItem>
+        </List>
       </nav>
     </>
   );
