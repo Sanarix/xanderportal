@@ -1,5 +1,6 @@
 import LogoutIcon from '@mui/icons-material/Logout';
-import { Divider, Typography, Grid2 } from '@mui/material';
+import { Typography, Grid2 } from '@mui/material';
+import PersonIcon from '@mui/icons-material/Person';
 import { UserInfoProps } from './UserInfo.types';
 
 export function UserInfo({ userName, setIsAuth, setIsAdmin }: UserInfoProps) {
@@ -12,6 +13,7 @@ export function UserInfo({ userName, setIsAuth, setIsAdmin }: UserInfoProps) {
     <Grid2
       sx={{
         display: 'inline-flex',
+        justifyContent: 'space-around',
         alignItems: 'center',
         border: '1px solid',
         borderColor: 'divider',
@@ -21,10 +23,10 @@ export function UserInfo({ userName, setIsAuth, setIsAdmin }: UserInfoProps) {
         '& svg': {
           m: 1,
         },
-      }}
-      spacing={4}>
+      }}>
+      <PersonIcon />
       <Typography className="user-info__username">{userName}</Typography>
-      <LogoutIcon onClick={disconnect} />
+      <LogoutIcon sx={{ cursor: 'pointer' }} onClick={disconnect} />
     </Grid2>
   );
 }
