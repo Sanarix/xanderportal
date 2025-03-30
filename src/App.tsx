@@ -63,19 +63,7 @@ function App() {
   return (
     // <ModalContext.Provider value={{ setModalActive, setModalBody }}>
     <ModalContext.Provider value={{ isOpenModal, handleModalOpen, handleModalClose, setModalBody }}>
-      {isOpenModal && (
-        // <Modal
-        //   onClose={() => {
-        //     setModalActive(false);
-        //   }}
-        //   clearModalBody={() => {
-        //     setModalBody(<></>);
-        //   }}
-        //   title="">
-        //   {modalBody}
-        // </Modal>
-        <ModalComponent open={isOpenModal}>{modalBody}</ModalComponent>
-      )}
+      {isOpenModal && <ModalComponent open={isOpenModal}>{modalBody}</ModalComponent>}
       <BrowserRouter>
         <Header isUser={isUser} user={user} setIsAuth={setIsAuth} setIsAdmin={setIsAdmin} isAdmin={isAdmin} />
         <Routes>
