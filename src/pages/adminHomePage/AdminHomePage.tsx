@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Card, CardContent, Grid2, Typography } from '@mui/material';
+import { Divider, Grid2, List, ListItem, Typography } from '@mui/material';
 import { SERVER_URL } from '../../constants';
 import { IPlannerItem } from './AdminHomePage.types';
 import './AdminHomePage.css';
@@ -23,10 +23,10 @@ export function AdminHomePage() {
       {planner.length >= 1 && (
         <>
           <h1 className="home_header">Сделано сегодня</h1>
-          {planner.map((line: IPlannerItem) => {
-            return (
-              <Card key={line.id} sx={{ mb: '1.2em' }}>
-                <CardContent>
+          <List>
+            {planner.map((line: IPlannerItem) => {
+              return (
+                <ListItem key={line.id} sx={{ mb: '1.2em' }}>
                   <Grid2
                     container
                     direction="row"
@@ -34,15 +34,13 @@ export function AdminHomePage() {
                     <Typography>{line.product_name}</Typography>
                     <Typography>{line.count} шт.</Typography>
                   </Grid2>
-                </CardContent>
-              </Card>
-            );
-          })}
+                  <Divider />
+                </ListItem>
+              );
+            })}
+          </List>
         </>
       )}
     </>
   );
-}
-{
-  /* <Line key={line.id} text={line.product_name} count={line.count} />; */
 }
