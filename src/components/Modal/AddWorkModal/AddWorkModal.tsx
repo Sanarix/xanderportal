@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import Snackbar, { SnackbarCloseReason } from '@mui/material/Snackbar';
 import IconButton from '@mui/material/IconButton';
 import { Button } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
+import { ModalContext } from '../../../App';
 import { getProducts } from '../../../functions/getProducts';
 import { SERVER_URL } from '../../../constants/server';
 import { AddWorkModalProps } from './AddWorkModal.types';
@@ -13,9 +14,10 @@ interface IProduct {
   price: number;
 }
 
-export function AddWorkModal({ setModalActive, user }: AddWorkModalProps) {
+export function AddWorkModal({ user }: AddWorkModalProps) {
   const [products, setProducts] = useState([]);
   const [openSnack, setOpenSnack] = useState(false);
+  const { handleModalClose } = useContext(ModalContext);
 
   const handleClick = () => {
     setOpenSnack(true);
@@ -70,7 +72,7 @@ export function AddWorkModal({ setModalActive, user }: AddWorkModalProps) {
       },
       body: JSON.stringify(product),
     }).then(() => {
-      setModalActive(false);
+      handleModalClose();
     });
   }
 

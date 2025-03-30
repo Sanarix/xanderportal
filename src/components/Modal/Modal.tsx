@@ -1,61 +1,28 @@
-import { useEffect, useState, useCallback, useRef, Suspense } from 'react';
-import CloseIcon from '@mui/icons-material/Close';
-import Portal, { createContainer } from '../Portal/Portal';
-import { Loader } from '../../components';
-import { ModalProps } from './Modal.types';
+import { Box, Modal, ModalProps } from '@mui/material';
+import { JSX, useContext } from 'react';
+import { ModalContext } from '../../App';
+import { ModalContextProps } from '../../types/modal';
 
-const MODAL_CONTAINER_ID = 'modal-container-id';
-
-export function Modal(props: ModalProps) {
-  const { onClose, clearModalBody, title, children } = props;
-  const rootRef = useRef(null);
-  const [isMounted, setMounted] = useState(false);
-
-  const handleClose = useCallback(() => {
-    onClose?.();
-    clearModalBody?.();
-  }, [onClose, clearModalBody]);
-
-  useEffect(() => {
-    createContainer({ id: MODAL_CONTAINER_ID });
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    const handleWrapperClick = (event: MouseEvent) => {
-      const { target } = event;
-      if (target instanceof Node && rootRef.current === target) {
-        onClose?.();
-        clearModalBody?.();
-      }
-    };
-
-    const handleEscapePress = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose?.();
-        clearModalBody?.();
-      }
-    };
-
-    window.addEventListener('click', handleWrapperClick);
-    window.addEventListener('keydown', handleEscapePress);
-    return () => {
-      window.removeEventListener('click', handleWrapperClick);
-      window.removeEventListener('keydown', handleEscapePress);
-    };
-  }, [onClose, clearModalBody]);
-
-  return isMounted ? (
-    <Portal id={MODAL_CONTAINER_ID}>
-      <div className="wrap" ref={rootRef}>
-        <div className="content">
-          <button title="close" type="button" className="close-button" onClick={handleClose}>
-            <CloseIcon />
-          </button>
-          <p>{title}</p>
-          <Suspense fallback={<Loader />}>{children}</Suspense>
-        </div>
-      </div>
-    </Portal>
-  ) : null;
+export function ModalComponent({ children }: ModalProps) {
+  const { isOpenModal, handleModalClose }: ModalContextProps = useContext(ModalContext);
+  const style = {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    width: 400,
+    bgcolor: 'background.paper',
+    border: '2px solid #000',
+    boxShadow: 24,
+    p: 4,
+  };
+  return (
+    <Modal
+      open={isOpenModal}
+      onClose={handleModalClose}
+      aria-labelledby="modal-modal-title"
+      aria-describedby="modal-modal-description">
+      <Box sx={style}>{children}</Box>
+    </Modal>
+  );
 }
