@@ -2,28 +2,21 @@ import { useState, useEffect, useContext } from 'react';
 import {
   Box,
   FormControl,
-  Grid2,
   InputLabel,
   MenuItem,
   Select,
   SelectChangeEvent,
-  Stack,
   TextField,
   Typography,
 } from '@mui/material';
 import Button from '@mui/material/Button';
-import { getQuantity } from '../../../utils/mappers';
+import { getNumberValue } from '../../../utils/mappers';
 import { ModalContext } from '../../../App';
 import { getProducts } from '../../../functions/getProducts';
 import { SERVER_URL } from '../../../constants/server';
+import { IProduct } from '../../../types';
 import { AddWorkModalProps } from './AddWorkModal.types';
 import './AddWorkModal.css';
-
-interface IProduct {
-  product_id: number;
-  product_name: string;
-  price: number;
-}
 
 export function AddWorkModal({ user }: AddWorkModalProps) {
   const [products, setProducts] = useState([]);
@@ -46,7 +39,6 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
         setProducts(products);
       });
   }, []);
-  //
 
   function addWork(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -61,7 +53,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
       user_id: user.userId,
       product_name: selectedProduct?.product_name,
       product_price: selectedProduct?.price,
-      count: getQuantity(target.quantity.value),
+      count: getNumberValue(target.quantity.value),
     };
 
     fetch(`${SERVER_URL}/addWork`, {
