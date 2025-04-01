@@ -42,7 +42,7 @@ export function WorkerHomePage({ user }: WorkerHomePageProps) {
   };
 
   useEffect(() => {
-    fetch(`${SERVER_URL}/getCompletedWorkPerToday?userId=${user.userId}`)
+    fetch(`${SERVER_URL}/planner/today/user/${user.userId}`)
       .then((data) => data.json())
       .then((data) => {
         setCompletedWorkList(data);

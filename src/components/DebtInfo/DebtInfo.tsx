@@ -5,7 +5,7 @@ export function DebtInfo() {
   const [debt, setDebt] = useState(0);
   useEffect(() => {
     try {
-      fetch(`${SERVER_URL}/getDebt`)
+      fetch(`${SERVER_URL}/users/getDebt`)
         .then((data) => data.json())
         .then((debt) => setDebt(debt.salary));
     } catch (e) {

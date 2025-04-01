@@ -17,7 +17,7 @@ export function AdminHomePage() {
   const [planner, setPlanner] = useState([]);
 
   useEffect(() => {
-    fetch(`${SERVER_URL}/getTodayPlanner`)
+    fetch(`${SERVER_URL}/planner/today`)
       .then((data) => data.json())
       .then((data) => {
         setPlanner(data);

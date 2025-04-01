@@ -1,6 +1,16 @@
-import { Typography, Box, FormControl, TextField, Button, Select, SelectChangeEvent, MenuItem } from '@mui/material';
+import {
+  Typography,
+  Box,
+  FormControl,
+  TextField,
+  Button,
+  Select,
+  SelectChangeEvent,
+  MenuItem,
+  styled,
+} from '@mui/material';
 import { useContext, useEffect, useState } from 'react';
-import { FormSubmitHandler } from 'react-hook-form';
+import { red } from '@mui/material/colors';
 import { SERVER_URL } from '../../../constants';
 import { getProducts } from '../../../functions/getProducts';
 import { getNumberValue } from '../../../utils/mappers';
@@ -14,6 +24,11 @@ export function EditModal({ item }: EditModalProps) {
   const [products, setProducts] = useState([]);
   const { handleModalClose } = useContext(ModalContext);
 
+  const DeleteButton = styled(Button)({
+    backgroundColor: red[500],
+    color: '#000',
+  });
+
   useEffect(() => {
     getProducts()
       .then((data) => data.json())
@@ -25,12 +40,11 @@ export function EditModal({ item }: EditModalProps) {
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     const patchedItem = {
-      id: item?.id,
       product_name: currentProduct,
       count: count,
     };
 
-    fetch(`${SERVER_URL}/patch`, {
+    fetch(`${SERVER_URL}/planner/${item?.id}`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
@@ -40,6 +54,14 @@ export function EditModal({ item }: EditModalProps) {
       handleModalClose();
     });
     handleModalClose();
+  }
+
+  function deleteItem() {
+    fetch(`${SERVER_URL}/planner/${item?.id}`, {
+      method: 'DELETE',
+    }).then(() => {
+      handleModalClose();
+    });
   }
 
   const handleProductChange = (event: SelectChangeEvent) => {
@@ -80,6 +102,7 @@ export function EditModal({ item }: EditModalProps) {
           <Button sx={{ height: '3em' }} variant="contained" type="submit">
             Редактировать
           </Button>
+          <DeleteButton onClick={deleteItem}>Удалить</DeleteButton>
         </form>
       </Box>
     </>
