@@ -1,12 +1,15 @@
 import LogoutIcon from '@mui/icons-material/Logout';
 import { Typography, Grid2 } from '@mui/material';
 import PersonIcon from '@mui/icons-material/Person';
+import { userIsAdmin, userLoggedOut } from '../../features/auth/authSlice';
+import { useAppDispatch } from '../../app/hooks';
 import { UserInfoProps } from './UserInfo.types';
 
-export function UserInfo({ userName, setIsAuth, setIsAdmin }: UserInfoProps) {
+export function UserInfo({ userName }: UserInfoProps) {
+  const dispatch = useAppDispatch();
   function disconnect() {
-    setIsAuth(false);
-    setIsAdmin(false);
+    dispatch(userLoggedOut());
+    dispatch(userIsAdmin(false));
     localStorage.removeItem('currentUser');
   }
   return (

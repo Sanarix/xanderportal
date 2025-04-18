@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext } from 'react';
 import {
   Box,
   Fab,
@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { Edit } from '@mui/icons-material';
-import { SERVER_URL } from '../../constants';
+import { useGetTodayPlannerByUserIdQuery } from '../../features/products/productsSlice';
 import { ModalContext } from '../../App';
 import { ModalContextProps, IProduct } from '../../types';
 import { AddWorkModal, EditModal } from '../../components';
@@ -22,8 +22,8 @@ import { WorkerHomePageProps } from './WorkerHomePageProps.types';
 
 export function WorkerHomePage({ user }: WorkerHomePageProps) {
   const { handleModalOpen, setModalBody }: ModalContextProps = useContext(ModalContext);
-  const [completedWorkList, setCompletedWorkList] = useState([]);
   const mobileSettings = useMediaQuery('(max-width: 1024px)');
+  const { data: userTodayPlanner = [] } = useGetTodayPlannerByUserIdQuery(user.userId);
 
   function openAddWorkModal() {
     setModalBody(() => <AddWorkModal user={user} />);
@@ -36,31 +36,20 @@ export function WorkerHomePage({ user }: WorkerHomePageProps) {
   }
 
   const handleClick = (id: number) => {
-    const list: IProduct[] | undefined = completedWorkList;
-    const editedItem = list.find((i) => i.id === id);
+    const list: IProduct[] | undefined = userTodayPlanner;
+    const editedItem = list?.find((i) => i.id === id);
     openEditModal(editedItem);
   };
-
-  useEffect(() => {
-    fetch(`${SERVER_URL}/planner/today/user/${user.userId}`)
-      .then((data) => data.json())
-      .then((data) => {
-        setCompletedWorkList(data);
-      })
-      .catch(() => {
-        prompt('Не удалось выполнить запрос');
-      });
-  }, []);
 
   return (
     <>
       <Box>
-        {completedWorkList.length === 0 && (
+        {userTodayPlanner.length === 0 && (
           <Typography variant="h3" className="admin-home_header">
             Сегодня нет выполненых работ
           </Typography>
         )}
-        {completedWorkList.length >= 1 && (
+        {userTodayPlanner.length >= 1 && (
           <>
             <Typography variant="h3" align="center" className="home_header" gutterBottom>
               Сделано сегодня
@@ -75,7 +64,7 @@ export function WorkerHomePage({ user }: WorkerHomePageProps) {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {completedWorkList.map((line: IProduct) => {
+                  {userTodayPlanner.map((line: IProduct) => {
                     return (
                       <TableRow key={line.id}>
                         <TableCell align="center">{line.product_name}</TableCell>

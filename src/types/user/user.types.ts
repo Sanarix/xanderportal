@@ -1,5 +1,6 @@
 export interface IUser {
-  userId: number;
+  userId: number | null;
   userName: string;
   password: string;
+  isAdmin: boolean;
 }

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import {
   Box,
   Paper,
@@ -10,23 +9,11 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { SERVER_URL } from '../../constants';
+import { useGetTodayPlannerQuery } from '../../features/products/productsSlice';
 import { IPlannerItem } from './AdminHomePage.types';
 import './AdminHomePage.css';
 export function AdminHomePage() {
-  const [planner, setPlanner] = useState([]);
-
-  useEffect(() => {
-    fetch(`${SERVER_URL}/planner/today`)
-      .then((data) => data.json())
-      .then((data) => {
-        setPlanner(data);
-      })
-      .catch(() => {
-        prompt('Не удалось выполнить запрос');
-      });
-  }, []);
-
+  const { data: planner = [] } = useGetTodayPlannerQuery(null);
   return (
     <Box>
       {planner.length === 0 && (

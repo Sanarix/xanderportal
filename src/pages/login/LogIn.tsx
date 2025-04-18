@@ -10,8 +10,8 @@ import MuiCard from '@mui/material/Card';
 import { styled } from '@mui/material/styles';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { SERVER_URL } from '../../constants';
-import { LoginProps } from './Login.types';
+import { useAppDispatch } from '../../app/hooks';
+import { useLoginMutation, userLogged } from '../../features/auth/authSlice';
 
 const Card = styled(MuiCard)(({ theme }) => ({
   display: 'flex',
@@ -51,44 +51,49 @@ const LogInContainer = styled(Stack)(({ theme }) => ({
   },
 }));
 
-export function LogIn({ setIsAuth }: LoginProps) {
+export function LogIn() {
+  const dispatch = useAppDispatch();
   const [loginError, setLoginError] = useState(false);
   const [loginErrorMessage, setLoginErrorMessage] = useState('');
   const [passwordError, setPasswordError] = useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = useState('');
+  const [login] = useLoginMutation();
+  const [userName, setUserName] = useState('');
+  const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  //TODO Продумать логику просмотра данных
+  // в локальном хранилище перед отправкой запроса
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (passwordError) {
       return;
     }
-    const data = new FormData(event.currentTarget);
 
-    fetch(`${SERVER_URL}/auth`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        userName: data.get('login'),
-        password: data.get('password'),
-      }),
-    })
-      .then((res) => res.json())
-      .then((res) => {
-        setIsAuth(res.isAuth);
-        const currentUser = {
-          userId: res.user.id,
-          userName: res.user.userName,
-          password: res.user.password,
-        };
+    const body = {
+      userName,
+      password,
+    };
 
-        localStorage.setItem('currentUser', JSON.stringify(currentUser));
-        if (res.isAuth) {
-          navigate('/');
-        }
-      });
+    try {
+      const result = await login(body).unwrap();
+
+      const currentUser = {
+        userId: result.user.id,
+        userName: result.user.userName,
+        password: result.user.password,
+      };
+
+      dispatch(userLogged(currentUser));
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+      if (result.isAuth) {
+        navigate('/');
+      }
+    } catch (error) {
+      console.log('Login failed', error);
+    }
   };
 
   const validateInputs = () => {
@@ -153,6 +158,8 @@ export function LogIn({ setIsAuth }: LoginProps) {
                 fullWidth
                 variant="outlined"
                 color={loginError ? 'error' : 'primary'}
+                value={userName}
+                onChange={(e) => setUserName(e.currentTarget.value)}
               />
             </FormControl>
             <FormControl>
@@ -169,6 +176,8 @@ export function LogIn({ setIsAuth }: LoginProps) {
                 fullWidth
                 variant="outlined"
                 color={passwordError ? 'error' : 'primary'}
+                value={password}
+                onChange={(e) => setPassword(e.currentTarget.value)}
               />
             </FormControl>
             <Button type="submit" fullWidth variant="contained" onClick={validateInputs}>

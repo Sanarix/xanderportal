@@ -1,11 +1,13 @@
 import { Divider, Grid2, styled } from '@mui/material';
 import AppBar from '@mui/material/AppBar';
+import { useAppSelector } from '../../app/hooks';
 import { DebtInfo } from '../DebtInfo/DebtInfo';
 import { UserInfo } from '../UserInfo/UserInfo';
 import { HeaderProps } from './Header.types';
 import { Menu } from './Menu';
 
-export function Header({ isUser, user, setIsAuth, isAdmin, setIsAdmin }: HeaderProps) {
+export function Header({ isUser, user }: HeaderProps) {
+  const isAdmin = useAppSelector((state) => state.auth.isAdmin);
   const LeftColumn = styled(Grid2)({
     justifyContent: 'center',
   });
@@ -30,7 +32,7 @@ export function Header({ isUser, user, setIsAuth, isAdmin, setIsAdmin }: HeaderP
             {isAdmin ? <DebtInfo /> : <></>}
           </CenterColumn>
           <RightColumn container size={{ xs: 6, sm: 3, md: 3 }}>
-            <UserInfo userName={user.userName} setIsAuth={setIsAuth} setIsAdmin={setIsAdmin} />
+            <UserInfo userName={user.userName} />
           </RightColumn>
         </Grid2>
       </header>

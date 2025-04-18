@@ -1,10 +1,11 @@
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useState, useEffect, createContext } from 'react';
-import { ModalContextProps, IUser } from './types';
-import { SERVER_URL } from './constants';
+import { useState, createContext, useEffect } from 'react';
+import { ModalContextProps } from './types';
 import { LogIn, Main, Report, Payments, Settings, AdminHomePage, WorkerHomePage, Notifications } from './pages';
 import { Header, ModalComponent } from './components';
+import { useAppDispatch, useAppSelector } from './app/hooks';
+import { useCheckIsAdminQuery, userIsAdmin } from './features/auth/authSlice';
 
 const ModalContext = createContext<ModalContextProps>({
   isOpenModal: false,
@@ -20,10 +21,12 @@ const ModalContext = createContext<ModalContextProps>({
 });
 
 function App() {
-  const user: IUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
-  const [isUser, setIsAuth] = useState(!!user || false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.auth);
+  const isAdmin = useAppSelector((state) => state.auth.isAdmin);
+  const isUser = !!user.userName;
   const [modalBody, setModalBody] = useState(<></>);
+  const { data: isAdminData } = useCheckIsAdminQuery({ userName: user.userName, password: user.password });
 
   const [isOpenModal, setOpenModal] = useState(false);
   const handleModalOpen = () => setOpenModal(true);
@@ -33,41 +36,16 @@ function App() {
   };
 
   useEffect(() => {
-    if (user) {
-      try {
-        fetch(`${SERVER_URL}/checkIsAdmin`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            userName: user?.userName,
-            password: user?.password,
-          }),
-        })
-          .then((res) => res.json())
-          .then((res) => {
-            if (!res.errorMessage) {
-              setIsAdmin(res.isAdmin);
-            } else {
-              localStorage.removeItem('currentUser');
-              setIsAuth(false);
-            }
-          });
-      } catch (e) {
-        alert('Не удалось выполнить запрос на получение прав администратора');
-      }
-    }
-  }, [user]);
+    dispatch(userIsAdmin(!!isAdminData?.isAdmin));
+  }, [isAdminData]);
 
   return (
-    // <ModalContext.Provider value={{ setModalActive, setModalBody }}>
     <ModalContext.Provider value={{ isOpenModal, handleModalOpen, handleModalClose, setModalBody }}>
       {isOpenModal && <ModalComponent open={isOpenModal}>{modalBody}</ModalComponent>}
       <BrowserRouter>
-        <Header isUser={isUser} user={user} setIsAuth={setIsAuth} setIsAdmin={setIsAdmin} isAdmin={isAdmin} />
+        <Header isUser={!!user.userName} user={user} />
         <Routes>
-          <Route element={isUser ? <Main /> : <LogIn setIsAuth={setIsAuth} />}>
+          <Route element={isUser ? <Main /> : <LogIn />}>
             <Route path="/" element={isAdmin && user ? <AdminHomePage /> : <WorkerHomePage user={user} />} />
             {/* <Route path="work" element={<Work />} /> */}
             <Route path="report" element={<Report />} />
@@ -78,6 +56,7 @@ function App() {
         </Routes>
       </BrowserRouter>
     </ModalContext.Provider>
+    // <ModalContext.Provider value={{ setModalActive, setModalBody }}>
   );
 }
 
