@@ -10,10 +10,10 @@ import {
   Typography,
 } from '@mui/material';
 import Button from '@mui/material/Button';
+import { useAddProductMutation } from '../../../features/products/productsSlice';
 import { getNumberValue } from '../../../utils/mappers';
 import { ModalContext } from '../../../App';
 import { getProducts } from '../../../functions/getProducts';
-import { SERVER_URL } from '../../../constants/server';
 import { IProduct } from '../../../types';
 import { AddWorkModalProps } from './AddWorkModal.types';
 import './AddWorkModal.css';
@@ -23,6 +23,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
   const [currentProduct, setCurrentProduct] = useState('');
   const [quantity, setQuantity] = useState('');
   const { handleModalClose } = useContext(ModalContext);
+  const [addProduct] = useAddProductMutation();
 
   const handleProductChange = (event: SelectChangeEvent) => {
     setCurrentProduct(event.target.value as string);
@@ -40,7 +41,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
       });
   }, []);
 
-  function addWork(e: React.FormEvent<HTMLFormElement>) {
+  async function addWork(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const target = e.currentTarget;
     const allProducts: IProduct[] | undefined = products;
@@ -56,13 +57,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
       count: getNumberValue(target.quantity.value),
     };
 
-    fetch(`${SERVER_URL}/addWork`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(productInfo),
-    }).then(() => {
+    await addProduct(productInfo).then(() => {
       handleModalClose();
     });
   }

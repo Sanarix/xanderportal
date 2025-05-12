@@ -14,7 +14,15 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
         method: 'GET',
       }),
     }),
+    addProduct: builder.mutation({
+      query: (body) => ({
+        url: '/addWork',
+        method: 'POST',
+        body,
+      }),
+    }),
   }),
 });
 
-export const { useGetPlannerQuery, useGetTodayPlannerQuery, useGetTodayPlannerByUserIdQuery } = apiSliceWithPlanner;
+export const { useGetPlannerQuery, useGetTodayPlannerQuery, useGetTodayPlannerByUserIdQuery, useAddProductMutation } =
+  apiSliceWithPlanner;
