@@ -1,3 +1,3 @@
 export function getNumberValue(quantity: string): number {
-  return Number(quantity);
+  return Number(quantity.replace(/\D/g, ''));
 }
