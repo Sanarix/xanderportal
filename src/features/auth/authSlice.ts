@@ -3,6 +3,7 @@ import { apiSlice } from '../../api/apiSlice';
 import type { IUser } from '../../types';
 
 export const apiSliceWithAuth = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     login: builder.mutation({
       query: (body) => ({
@@ -12,6 +13,7 @@ export const apiSliceWithAuth = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Auth'],
     }),
+    //TODO типизировать builder.query<Возвращаемое значение, аргумент>
     checkIsAdmin: builder.query({
       query: (body) => ({
         url: '/checkIsAdmin',

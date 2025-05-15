@@ -1,6 +1,7 @@
 import { apiSlice } from '../../api/apiSlice';
 
 export const apiSliceWithPlanner = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getPlanner: builder.query({
       query: () => '/planner',
@@ -13,6 +14,7 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
         url: `/planner/today/user/${userId}`,
         method: 'GET',
       }),
+      providesTags: ['Product'],
     }),
     addProduct: builder.mutation({
       query: (body) => ({
@@ -20,6 +22,7 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
         method: 'POST',
         body,
       }),
+      invalidatesTags: ['Product'],
     }),
   }),
 });

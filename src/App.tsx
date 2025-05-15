@@ -1,6 +1,6 @@
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useState, createContext, useEffect } from 'react';
+import { useState, createContext } from 'react';
 import { ModalContextProps } from './types';
 import { LogIn, Main, Report, Payments, Settings, AdminHomePage, WorkerHomePage, Notifications } from './pages';
 import { Header, ModalComponent } from './components';
@@ -35,9 +35,7 @@ function App() {
     setModalBody(<></>);
   };
 
-  useEffect(() => {
-    dispatch(userIsAdmin(!!isAdminData?.isAdmin));
-  }, [isAdminData]);
+  dispatch(userIsAdmin(!!isAdminData?.isAdmin));
 
   return (
     <ModalContext.Provider value={{ isOpenModal, handleModalOpen, handleModalClose, setModalBody }}>
