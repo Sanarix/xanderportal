@@ -16,7 +16,7 @@ export function ModalComponent({ children }: ModalProps) {
     boxShadow: 24,
     p: 4,
     width: mobileSetting ? '100%' : '25%',
-    height: mobileSetting ? '50%' : '35%',
+    height: '20EM',
   };
   return (
     <Modal
