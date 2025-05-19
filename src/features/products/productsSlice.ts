@@ -24,8 +24,29 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Product'],
     }),
+    changeProduct: builder.mutation({
+      query: ({ body, itemId }) => ({
+        url: `/planner/${itemId}`,
+        method: 'PATCH',
+        body,
+      }),
+      invalidatesTags: ['Product'],
+    }),
+    deleteProduct: builder.mutation({
+      query: (itemId) => ({
+        url: `/planner/${itemId}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Product'],
+    }),
   }),
 });
 
-export const { useGetPlannerQuery, useGetTodayPlannerQuery, useGetTodayPlannerByUserIdQuery, useAddProductMutation } =
-  apiSliceWithPlanner;
+export const {
+  useGetPlannerQuery,
+  useGetTodayPlannerQuery,
+  useGetTodayPlannerByUserIdQuery,
+  useAddProductMutation,
+  useChangeProductMutation,
+  useDeleteProductMutation,
+} = apiSliceWithPlanner;

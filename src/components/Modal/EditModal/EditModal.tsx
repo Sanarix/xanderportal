@@ -11,18 +11,21 @@ import {
 } from '@mui/material';
 import { useContext, useEffect, useState } from 'react';
 import { red } from '@mui/material/colors';
-import { SERVER_URL } from '../../../constants';
-import { getProducts } from '../../../functions/getProducts';
-import { getNumberValue } from '../../../utils/mappers';
-import { ModalContext } from '../../../App';
-import { IProduct } from '../../../types';
 import { EditModalProps } from './EditModal.types';
+import { getProductsNames } from '@/functions/getProducts';
+import { getNumberValue } from '@/utils/mappers';
+import { ModalContext } from '@/App';
+import { useChangeProductMutation, useDeleteProductMutation } from '@/features/products/productsSlice';
+import { IProduct } from '@/types';
 
 export function EditModal({ item }: EditModalProps) {
-  const [currentProduct, setCurrentProduct] = useState(item?.product_name || '');
+  const [currentProductName, setCurrentProductName] = useState<string>('');
   const [count, setCount] = useState(item?.count);
   const [products, setProducts] = useState([]);
   const { handleModalClose } = useContext(ModalContext);
+  const [changeProduct] = useChangeProductMutation();
+  const [deleteProduct] = useDeleteProductMutation();
+  const itemId = item?.id;
 
   const DeleteButton = styled(Button)({
     backgroundColor: red[500],
@@ -30,42 +33,43 @@ export function EditModal({ item }: EditModalProps) {
   });
 
   useEffect(() => {
-    getProducts()
+    getProductsNames()
       .then((data) => data.json())
       .then((products) => {
         setProducts(products);
       });
   }, []);
 
+  useEffect(() => {
+    if (products.length > 0 && item?.product_name) {
+      const productExists = products.some((p: IProduct) => p.product_name === item.product_name);
+      if (productExists) {
+        setCurrentProductName(item.product_name);
+      } else {
+        setCurrentProductName('');
+      }
+    }
+  }, [products, item?.product_name]);
+
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
-    const patchedItem = {
-      product_name: currentProduct,
+    const body = {
+      product_name: currentProductName,
       count: count,
     };
-
-    fetch(`${SERVER_URL}/planner/${item?.id}`, {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(patchedItem),
-    }).then(() => {
+    changeProduct({ body, itemId }).then(() => {
       handleModalClose();
     });
-    handleModalClose();
   }
 
   function deleteItem() {
-    fetch(`${SERVER_URL}/planner/${item?.id}`, {
-      method: 'DELETE',
-    }).then(() => {
+    deleteProduct(itemId).then(() => {
       handleModalClose();
     });
   }
 
   const handleProductChange = (event: SelectChangeEvent) => {
-    setCurrentProduct(event.target.value as string);
+    setCurrentProductName(event.target.value as string);
   };
   function handleCountChange(event: React.ChangeEvent<HTMLInputElement>) {
     setCount(getNumberValue(event.target.value));
@@ -79,7 +83,7 @@ export function EditModal({ item }: EditModalProps) {
       <Box className="addWorkModal-form-container" mt={'1em'}>
         <form className="addWorkModal-form" onSubmit={handleSubmit}>
           <FormControl>
-            <Select value={currentProduct} onChange={handleProductChange} name="productName">
+            <Select value={currentProductName} onChange={handleProductChange} name="productName">
               {products &&
                 products.map((i: IProduct) => {
                   return (

@@ -37,7 +37,7 @@ function App() {
 
   useEffect(() => {
     dispatch(userIsAdmin(!!isAdminData?.isAdmin));
-  }, []);
+  }, [isAdminData]);
 
   return (
     <ModalContext.Provider value={{ isOpenModal, handleModalOpen, handleModalClose, setModalBody }}>

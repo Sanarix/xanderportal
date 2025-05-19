@@ -13,7 +13,7 @@ import Button from '@mui/material/Button';
 import { useAddProductMutation } from '../../../features/products/productsSlice';
 import { getNumberValue } from '../../../utils/mappers';
 import { ModalContext } from '../../../App';
-import { getProducts } from '../../../functions/getProducts';
+import { getProductsNames } from '../../../functions/getProducts';
 import { IProduct } from '../../../types';
 import { AddWorkModalProps } from './AddWorkModal.types';
 import './AddWorkModal.css';
@@ -34,7 +34,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
   };
 
   useEffect(() => {
-    getProducts()
+    getProductsNames()
       .then((data) => data.json())
       .then((products) => {
         setProducts(products);
