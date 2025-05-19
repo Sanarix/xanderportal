@@ -33,14 +33,17 @@ module.exports = {
       version: 'detect',
     },
     'import/resolver': {
-      typescript: true,
+      typescript: {
+        alwaysTryTypes: true,
+        project: './tsconfig.json',
+      },
       node: {
         paths: ['src'],
         extensions: ['.js', '.jsx', '.ts', '.tsx'],
       },
     },
   },
-  plugins: ['prettier'],
+  plugins: ['prettier', '@typescript-eslint', 'import'],
   rules: {
     'import/order': 'error',
     'prettier/prettier': ['error', {}, { usePrettierrc: true }],
