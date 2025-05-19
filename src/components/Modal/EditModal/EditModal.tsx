@@ -12,8 +12,8 @@ import {
 import { useContext, useEffect, useState } from 'react';
 import { red } from '@mui/material/colors';
 import { EditModalProps } from './EditModal.types';
-import { getProductsNames } from '@/functions/getProducts';
 import { getNumberValue } from '@/utils/mappers';
+import { getProductsNames } from '@/functions/getProducts';
 import { ModalContext } from '@/App';
 import { useChangeProductMutation, useDeleteProductMutation } from '@/features/products/productsSlice';
 import { IProduct } from '@/types';

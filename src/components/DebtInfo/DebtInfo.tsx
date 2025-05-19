@@ -9,9 +9,9 @@ export function DebtInfo() {
         .then((data) => data.json())
         .then((debt) => setDebt(debt.salary));
     } catch (e) {
-      console.log('Не удалось выполнить запрос на получение задолженности');
+      //TODO ошибка запроса
     }
-  }, [debt]);
+  }, []);
   return (
     <div className="debt-info">
       <span>Долг: </span>
