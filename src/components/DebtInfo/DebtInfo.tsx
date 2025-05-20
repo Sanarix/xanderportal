@@ -1,21 +1,11 @@
-import { useEffect, useState } from 'react';
-import { SERVER_URL } from '../../constants/server';
+import { useGetDebtQuery } from '@/features/debt/debtSlice';
 
 export function DebtInfo() {
-  const [debt, setDebt] = useState(0);
-  useEffect(() => {
-    try {
-      fetch(`${SERVER_URL}/users/getDebt`)
-        .then((data) => data.json())
-        .then((debt) => setDebt(debt.salary));
-    } catch (e) {
-      //TODO ошибка запроса
-    }
-  }, []);
+  const { data: debt2 } = useGetDebtQuery(null);
   return (
     <div className="debt-info">
       <span>Долг: </span>
-      <span className="debt-info__amount">{debt}</span> <span>руб.</span>
+      <span className="debt-info__amount">{debt2?.salary | 0}</span> <span>руб.</span>
     </div>
   );
 }
