@@ -79,6 +79,10 @@ export function LogIn() {
     try {
       const result = await login(body).unwrap();
 
+      if (!result.isAuth) {
+        throw new Error('Введены неверные данные для входа');
+      }
+
       const currentUser = {
         userId: result.user.id,
         userName: result.user.userName,
