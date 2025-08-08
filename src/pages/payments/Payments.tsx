@@ -1,59 +1,62 @@
-import {
-  Box,
-  Container,
-  FormControl,
-  FormControlLabel,
-  FormGroup,
-  Grid2,
-  Input,
-  InputLabel,
-  Paper,
-  Switch,
-  Typography,
-} from '@mui/material';
-import { useState } from 'react';
-import { getNumberValue } from '../../utils/mappers';
+import { Box, BoxProps, Button, ButtonProps, Container, Input, Paper, Typography, styled } from '@mui/material';
+import { teal } from '@mui/material/colors';
+import { useCalculateSalaryMutation } from '@/features/salary/salarySlice';
 
 export function Payments() {
-  const [sum, setSum] = useState(10000);
+  const [calculateSalary] = useCalculateSalaryMutation();
 
-  function handleChangeSum(event: React.ChangeEvent<HTMLInputElement>) {
-    setSum(getNumberValue(event.target.value));
-  }
+  const handleCalculateSalary = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    calculateSalary(null);
+  };
+
+  const CalculateButton = styled(Button)<ButtonProps>(() => ({
+    color: 'black',
+    border: `2px solid ${teal[500]}`,
+  }));
+
+  const FormBox = styled(Box)<BoxProps>(() => ({
+    display: 'flex',
+    justifyContent: 'space-between',
+    marginTop: '2em',
+    marginBottom: '2em',
+  }));
+
+  const FormInput = styled(Input)(() => ({
+    border: `2px solid ${teal[500]}`,
+    padding: '0.2em',
+  }));
 
   function handleSubmit() {
-    console.log('Деньги отправлены');
+    return;
   }
 
   return (
     <Container>
       <Box>
-        <Paper>
-          <Typography variant="h3" align="center">
-            Страница оплаты
-          </Typography>
-          <Box display={'flex'} sx={{ justifyContent: 'center', alignItems: 'center' }}>
+        <Typography variant="h3" align="center">
+          Страница оплаты
+        </Typography>
+        <Paper sx={{ display: 'flex', justifyContent: 'center' }}>
+          <Box display={'flex'} sx={{ flexDirection: 'column', justifyContent: 'center', width: '50%' }}>
             <form onSubmit={handleSubmit}>
-              <Grid2 container>
-                <Grid2 size={8}>
-                  <FormGroup>
-                    <FormControl>
-                      <InputLabel htmlFor="sum">Сумма</InputLabel>
-                      <Input id="sum" value={sum} onChange={handleChangeSum}></Input>
-                    </FormControl>
-                  </FormGroup>
-                </Grid2>
-                <Grid2 size={4}>
-                  <FormGroup>
-                    <FormControlLabel control={<Switch defaultChecked />} label="Распределить" />
-                  </FormGroup>
-                </Grid2>
-              </Grid2>
-              <Grid2>
-                <FormGroup>
-                  <FormControl>{/*Подгружать список работников*/}</FormControl>
-                </FormGroup>
-              </Grid2>
+              <FormBox>
+                <CalculateButton
+                  onClick={(e) => {
+                    handleCalculateSalary(e);
+                  }}>
+                  Подсчитать
+                </CalculateButton>
+                <Typography>Подсчитать зарплату всем рабочим</Typography>
+              </FormBox>
+              <FormBox>
+                <FormInput placeholder="Сумма" type={'number'} disableUnderline={true}></FormInput>
+                <Typography>Сумма для начисления</Typography>
+              </FormBox>
+              <Button>Выплатить</Button>
+              <FormBox>
+                {/*TODO отображать строки рабочих с отображением долга и возможностью оплаты для каждого отдельного рабочего*/}
+              </FormBox>
             </form>
           </Box>
         </Paper>
