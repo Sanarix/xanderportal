@@ -8,6 +8,7 @@ export const debtSlice = apiSlice.injectEndpoints({
         url: '/users/getDebt',
         method: 'GET',
       }),
+      providesTags: ['Debt'],
     }),
   }),
 });

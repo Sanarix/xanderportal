@@ -80,7 +80,7 @@ export function LogIn() {
       const result = await login(body).unwrap();
 
       if (!result.isAuth) {
-        throw new Error('Введены неверные данные для входа');
+        return;
       }
 
       const currentUser = {
@@ -96,7 +96,7 @@ export function LogIn() {
         navigate('/');
       }
     } catch (error) {
-      console.log('Login failed', error);
+      throw new Error("Can't set logged user");
     }
   };
 
