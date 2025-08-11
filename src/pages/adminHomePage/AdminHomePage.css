@@ -1,3 +1,9 @@
 .admin-home_header {
 	text-align: center;
 }
+
+.admin-home_loader {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
