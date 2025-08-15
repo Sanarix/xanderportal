@@ -6,7 +6,7 @@ export const apiSliceWithSalary = apiSlice.injectEndpoints({
     calculateSalary: builder.mutation({
       query: () => ({
         url: '/calculateSalary',
-        method: 'POST',
+        method: 'PUT',
       }),
       invalidatesTags: ['Debt'],
     }),
