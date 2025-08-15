@@ -1,30 +1,70 @@
-import { Box, BoxProps, Button, ButtonProps, Container, Input, Paper, Typography, styled } from '@mui/material';
+import {
+  Box,
+  Button,
+  ButtonProps,
+  Card,
+  CardProps,
+  Checkbox,
+  CircularProgress,
+  Container,
+  FormControlLabel,
+  Paper,
+  Typography,
+  styled,
+} from '@mui/material';
 import { teal } from '@mui/material/colors';
+import { ChangeEvent, useState } from 'react';
+import { IWorker } from '@/types/user';
 import { useCalculateSalaryMutation } from '@/features/salary/salarySlice';
+import { useGetWorkersListQuery } from '@/features/users/usersSlice';
 
 export function Payments() {
   const [calculateSalary] = useCalculateSalaryMutation();
+  const { data, isLoading } = useGetWorkersListQuery(null);
+  const [distributeAll, setDistributeAll] = useState<boolean>(false);
+  const [checkedWorkers, setCheckedWorkers] = useState<{ [key: number]: boolean }>({});
 
   const handleCalculateSalary = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     calculateSalary(null);
   };
 
+  const handleDistributeAllChange = (event: ChangeEvent<HTMLInputElement>, checked: boolean) => {
+    setDistributeAll(checked);
+
+    const newChecked: { [key: number]: boolean } = {};
+    if (checked && data) {
+      data.forEach((worker: IWorker) => {
+        newChecked[worker.id] = true;
+      });
+    } else {
+      data.forEach((worker: IWorker) => {
+        newChecked[worker.id] = false;
+      });
+    }
+    setCheckedWorkers(newChecked);
+  };
+
+  const handleWorkerCheckboxChange = (workerId: number) => (event: ChangeEvent<HTMLInputElement>, checked: boolean) => {
+    setCheckedWorkers((prev) => ({
+      ...prev,
+      [workerId]: checked,
+    }));
+  };
+
   const CalculateButton = styled(Button)<ButtonProps>(() => ({
     color: 'black',
     border: `2px solid ${teal[500]}`,
+    width: '30%',
+    alignSelf: 'center',
   }));
 
-  const FormBox = styled(Box)<BoxProps>(() => ({
+  const FormCard = styled(Card)<CardProps>(() => ({
     display: 'flex',
-    justifyContent: 'space-between',
+    flexDirection: 'column',
     marginTop: '2em',
     marginBottom: '2em',
-  }));
-
-  const FormInput = styled(Input)(() => ({
-    border: `2px solid ${teal[500]}`,
-    padding: '0.2em',
+    padding: '2em',
   }));
 
   function handleSubmit() {
@@ -38,25 +78,55 @@ export function Payments() {
           Страница оплаты
         </Typography>
         <Paper sx={{ display: 'flex', justifyContent: 'center' }}>
-          <Box display={'flex'} sx={{ flexDirection: 'column', justifyContent: 'center', width: '50%' }}>
+          <Box display={'flex'} sx={{ flexDirection: 'column', justifyContent: 'center', width: '80%' }}>
             <form onSubmit={handleSubmit}>
-              <FormBox>
-                <CalculateButton
-                  onClick={(e) => {
-                    handleCalculateSalary(e);
-                  }}>
-                  Подсчитать
-                </CalculateButton>
-                <Typography>Подсчитать зарплату всем рабочим</Typography>
-              </FormBox>
-              <FormBox>
-                <FormInput placeholder="Сумма" type={'number'} disableUnderline={true}></FormInput>
-                <Typography>Сумма для начисления</Typography>
-              </FormBox>
+              <FormCard>
+                <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
+                  <Typography variant="h5">Шаг 1 - Подсчитать зарплату всем рабочим</Typography>
+                  <CalculateButton
+                    onClick={(e) => {
+                      handleCalculateSalary(e);
+                    }}>
+                    Подсчитать
+                  </CalculateButton>
+                </Box>
+              </FormCard>
+              <FormCard>
+                <Typography variant="h5">Шаг 2 - Назначить выплаты</Typography>
+                <Box>
+                  {isLoading && <CircularProgress />}
+                  {!isLoading && !data && <Typography>Не удалось обнаружить работников</Typography>}
+                  {data && (
+                    <FormControlLabel
+                      checked={distributeAll}
+                      control={<Checkbox />}
+                      label={'Распределить всем'}
+                      onChange={(event, checked) =>
+                        handleDistributeAllChange(event as ChangeEvent<HTMLInputElement>, checked)
+                      }
+                    />
+                  )}
+                  {data &&
+                    data.map((worker: IWorker) => {
+                      return (
+                        <Box key={worker.id}>
+                          <FormControlLabel
+                            checked={!!checkedWorkers[worker.id]}
+                            control={<Checkbox />}
+                            label={worker.userName}
+                            onChange={(event, checked) =>
+                              handleWorkerCheckboxChange(worker.id)(event as ChangeEvent<HTMLInputElement>, checked)
+                            }
+                          />
+                        </Box>
+                      );
+                    })}
+                </Box>
+              </FormCard>
               <Button>Выплатить</Button>
-              <FormBox>
-                {/*TODO отображать строки рабочих с отображением долга и возможностью оплаты для каждого отдельного рабочего*/}
-              </FormBox>
+              <FormCard>
+                <Typography variant="h5">Шаг 3 - Произвести оплату</Typography>
+              </FormCard>
             </form>
           </Box>
         </Paper>
