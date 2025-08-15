@@ -19,7 +19,7 @@ import { useCalculateSalaryMutation } from '@/features/salary/salarySlice';
 import { useGetWorkersListQuery } from '@/features/users/usersSlice';
 
 export function Payments() {
-  const [calculateSalary] = useCalculateSalaryMutation();
+  const [calculateSalary, { isLoading: isLoadingCalculateSalary }] = useCalculateSalaryMutation();
   const { data, isLoading } = useGetWorkersListQuery(null);
   const [distributeAll, setDistributeAll] = useState<boolean>(false);
   const [checkedWorkers, setCheckedWorkers] = useState<{ [key: number]: boolean }>({});
@@ -52,9 +52,9 @@ export function Payments() {
     }));
   };
 
-  const CalculateButton = styled(Button)<ButtonProps>(() => ({
+  const CalculateButton = styled(Button)<ButtonProps>(({ disabled }) => ({
     color: 'black',
-    border: `2px solid ${teal[500]}`,
+    border: disabled ? '2px solid grey' : `2px solid ${teal[500]}`,
     width: '30%',
     alignSelf: 'center',
   }));
@@ -84,6 +84,7 @@ export function Payments() {
                 <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
                   <Typography variant="h5">Шаг 1 - Подсчитать зарплату всем рабочим</Typography>
                   <CalculateButton
+                    disabled={isLoadingCalculateSalary}
                     onClick={(e) => {
                       handleCalculateSalary(e);
                     }}>
@@ -123,9 +124,9 @@ export function Payments() {
                     })}
                 </Box>
               </FormCard>
-              <Button>Выплатить</Button>
               <FormCard>
                 <Typography variant="h5">Шаг 3 - Произвести оплату</Typography>
+                <Button>Оплатить {'500 руб'}</Button>
               </FormCard>
             </form>
           </Box>
