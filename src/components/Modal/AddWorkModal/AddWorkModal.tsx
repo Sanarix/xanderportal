@@ -84,6 +84,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
           </FormControl>
           <FormControl>
             <TextField
+              autoComplete="off"
               required
               name="quantity"
               variant="outlined"
