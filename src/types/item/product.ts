@@ -5,5 +5,5 @@ export interface IProduct {
   worker_id: number;
   count: number;
   price: number;
-  isCalculated: number;
+  is_calculated: number;
 }
