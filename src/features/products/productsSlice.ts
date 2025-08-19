@@ -27,7 +27,7 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
     }),
     addProduct: builder.mutation({
       query: (body) => ({
-        url: '/addWork',
+        url: '/planner/works',
         method: 'POST',
         body,
       }),
