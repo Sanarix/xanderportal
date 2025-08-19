@@ -17,7 +17,15 @@ export const apiSliceWithSalary = apiSlice.injectEndpoints({
       }),
       providesTags: ['Debt'],
     }),
+    updateDebts: builder.mutation({
+      query: (transactions) => ({
+        url: '/updateDebts',
+        method: 'POST',
+        body: { transactions },
+      }),
+      invalidatesTags: ['Debt'],
+    }),
   }),
 });
 
-export const { useCalculateSalaryMutation } = apiSliceWithSalary;
+export const { useCalculateSalaryMutation, useGetDebtQuery, useUpdateDebtsMutation } = apiSliceWithSalary;

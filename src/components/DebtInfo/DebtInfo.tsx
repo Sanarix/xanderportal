@@ -1,4 +1,4 @@
-import { useGetDebtQuery } from '@/features/debt/debtSlice';
+import { useGetDebtQuery } from "@/features/salary/salarySlice";
 
 export function DebtInfo() {
   const { data: debt } = useGetDebtQuery(null);
