@@ -10,6 +10,13 @@ export const apiSliceWithSalary = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Debt'],
     }),
+    getDebt: builder.query({
+      query: () => ({
+        url: '/users/debt',
+        method: 'GET',
+      }),
+      providesTags: ['Debt'],
+    }),
   }),
 });
 
