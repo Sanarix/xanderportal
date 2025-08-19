@@ -5,7 +5,7 @@ export const debtSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getDebt: builder.query({
       query: () => ({
-        url: '/users/getDebt',
+        url: '/users/debt',
         method: 'GET',
       }),
       providesTags: ['Debt'],
