@@ -8,7 +8,7 @@ export const apiSliceWithSalary = apiSlice.injectEndpoints({
         url: '/calculateSalary',
         method: 'PUT',
       }),
-      invalidatesTags: ['Debt'],
+      invalidatesTags: ['Debt', 'Workers'],
     }),
     getDebt: builder.query({
       query: () => ({
@@ -23,7 +23,7 @@ export const apiSliceWithSalary = apiSlice.injectEndpoints({
         method: 'POST',
         body: { transactions },
       }),
-      invalidatesTags: ['Debt'],
+      invalidatesTags: ['Debt', 'Workers'],
     }),
   }),
 });

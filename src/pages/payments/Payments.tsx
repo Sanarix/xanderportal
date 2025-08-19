@@ -1,12 +1,13 @@
 import { Box, Button, ButtonProps, Card, CardProps, Container, Paper, Typography, styled } from '@mui/material';
 import { teal } from '@mui/material/colors';
 import { PaymentsForm } from './components';
-import { useCalculateSalaryMutation } from '@/features/salary/salarySlice';
+import { useCalculateSalaryMutation, useUpdateDebtsMutation } from '@/features/salary/salarySlice';
 import { useGetWorkersListQuery } from '@/features/users/usersSlice';
 
 export function Payments() {
   const { data, isLoading } = useGetWorkersListQuery(null);
   const [calculateSalary, { isLoading: isLoadingCalculateSalary }] = useCalculateSalaryMutation();
+  const [updateDebts, { isLoading: isLoadingUpdateDebts }] = useUpdateDebtsMutation();
 
   const CalculateButton = styled(Button)<ButtonProps>(({ disabled }) => ({
     color: 'black',
@@ -38,6 +39,8 @@ export function Payments() {
               isLoadingCalculateSalary={isLoadingCalculateSalary}
               FormCard={FormCard}
               CalculateButton={CalculateButton}
+              updateDebts={updateDebts}
+              isLoadingUpdateDebts={isLoadingUpdateDebts}
             />
           </Box>
         </Paper>

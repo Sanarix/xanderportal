@@ -8,6 +8,7 @@ export const apiSliceWithWorkersList = apiSlice.injectEndpoints({
         url: '/users/workers',
         method: 'GET',
       }),
+      providesTags: ['Workers'],
     }),
   }),
 });

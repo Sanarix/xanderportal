@@ -6,6 +6,6 @@ export const apiSlice = createApi({
   baseQuery: fetchBaseQuery({
     baseUrl: `${SERVER_URL}`,
   }),
-  tagTypes: ['Auth', 'Product', 'Debt'],
+  tagTypes: ['Auth', 'Product', 'Debt', 'Workers'],
   endpoints: () => ({}),
 });
