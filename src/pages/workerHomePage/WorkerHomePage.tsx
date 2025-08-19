@@ -36,8 +36,7 @@ export function WorkerHomePage({ user }: WorkerHomePageProps) {
   }
 
   const handleClick = (id: number) => {
-    const list: IProduct[] | undefined = userTodayPlanner;
-    const editedItem = list?.find((i) => i.id === id);
+    const editedItem = userTodayPlanner?.find((i: IProduct) => i.id === id);
     openEditModal(editedItem);
   };
 
@@ -70,12 +69,14 @@ export function WorkerHomePage({ user }: WorkerHomePageProps) {
                         <TableCell align="center">{line.product_name}</TableCell>
                         <TableCell align="center">{line.count} шт.</TableCell>
                         <TableCell align="center">
-                          <Edit
-                            sx={{ position: 'relative, left: 20em', cursor: 'pointer' }}
-                            onClick={() => {
-                              handleClick(line.id);
-                            }}
-                          />
+                          {Boolean(!line.is_calculated) && (
+                            <Edit
+                              sx={{ position: 'relative, left: 20em', cursor: 'pointer' }}
+                              onClick={() => {
+                                handleClick(line.id);
+                              }}
+                            />
+                          )}
                         </TableCell>
                       </TableRow>
                     );
