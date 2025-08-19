@@ -5,7 +5,7 @@ export const apiSliceWithWorkersList = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getWorkersList: builder.query({
       query: () => ({
-        url: '/users/getWorkersList',
+        url: '/users/workers',
         method: 'GET',
       }),
     }),
