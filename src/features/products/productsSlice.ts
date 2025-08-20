@@ -64,6 +64,7 @@ export const {
   useLazyGetYesterdayPlannerQuery,
   useLazyGetLastWeekPlannerQuery,
   useLazyGetLastMonthPlannerQuery,
+  useGetProductsQuery,
   useAddProductMutation,
   useChangeProductMutation,
   useDeleteProductMutation,
