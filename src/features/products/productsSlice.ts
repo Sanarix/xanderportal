@@ -25,6 +25,12 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
       }),
       providesTags: ['Product'],
     }),
+    getProducts: builder.query({
+      query: () => ({
+        url: '/products',
+        method: 'GET',
+      }),
+    }),
     addProduct: builder.mutation({
       query: (body) => ({
         url: '/planner/works',
