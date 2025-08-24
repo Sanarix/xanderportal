@@ -9,6 +9,12 @@ import {
   ListItem,
   ListItemText,
   Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
   Typography,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
@@ -90,21 +96,35 @@ export function Settings() {
               </IconButton>
             </ListItem>
             <Divider />
-            {products &&
-              products.map((product: IProduct, i: number) => {
-                return (
-                  <Box key={product.product_id}>
-                    <ListItem>
-                      <ListItemText>{product.product_name}</ListItemText>
-                      <IconButton edge="end" aria-label="comments" onClick={() => handleEditProduct(product)}>
-                        <EditIcon />
-                      </IconButton>
-                    </ListItem>
-                    {i + 1 !== products.length && <Divider />}
-                  </Box>
-                );
-              })}
           </List>
+          <TableContainer>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell align="center">Название продукта</TableCell>
+                  <TableCell align="center">Цена за шт.</TableCell>
+                  <TableCell align="center">Редактировать</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {products &&
+                  products.map((product: IProduct) => {
+                    return (
+                      <TableRow key={product.product_id}>
+                        <TableCell align="center">{product.product_name}</TableCell>
+                        <TableCell align="center">{product.price}</TableCell>
+                        <TableCell align="center">
+                          {' '}
+                          <IconButton edge="end" aria-label="comments" onClick={() => handleEditProduct(product)}>
+                            <EditIcon />
+                          </IconButton>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+              </TableBody>
+            </Table>
+          </TableContainer>
         </AccordionDetails>
       </Accordion>
     </Paper>

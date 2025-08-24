@@ -10,20 +10,20 @@ import {
   Typography,
 } from '@mui/material';
 import Button from '@mui/material/Button';
-import { useAddProductMutation } from '../../../features/products/productsSlice';
-import { getNumberValue } from '../../../utils/mappers';
-import { ModalContext } from '../../../App';
-import { getProductsNames } from '../../../functions/getProducts';
-import { IProduct } from '../../../types';
 import { AddWorkModalProps } from './AddWorkModal.types';
+import { useAddProductMutation, useGetProductsQuery } from '@/features/products/productsSlice';
+import { getNumberValue } from '@/utils/mappers';
+import { ModalContext } from '@/App';
+import { IProduct } from '@/types';
+
 import './AddWorkModal.css';
 
 export function AddWorkModal({ user }: AddWorkModalProps) {
-  const [products, setProducts] = useState([]);
   const [currentProduct, setCurrentProduct] = useState('');
   const [quantity, setQuantity] = useState('');
   const { handleModalClose } = useContext(ModalContext);
   const [addProduct] = useAddProductMutation();
+  const { data } = useGetProductsQuery(null);
 
   const handleProductChange = (event: SelectChangeEvent) => {
     setCurrentProduct(event.target.value as string);
@@ -33,19 +33,10 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
     setQuantity(event.target.value);
   };
 
-  useEffect(() => {
-    getProductsNames()
-      .then((data) => data.json())
-      .then((products) => {
-        setProducts(products);
-      });
-  }, []);
-
   async function addWork(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const target = e.currentTarget;
-    const allProducts: IProduct[] | undefined = products;
-    const selectedProduct: IProduct | undefined = allProducts.find((product: IProduct) => {
+    const selectedProduct: IProduct | undefined = data.find((product: IProduct) => {
       return product.product_name === currentProduct;
     });
 
@@ -72,8 +63,8 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
           <FormControl>
             <InputLabel id="demo-simple-select-filled-label">Тип</InputLabel>
             <Select value={currentProduct} onChange={handleProductChange} name="productName">
-              {products &&
-                products.map((i: IProduct) => {
+              {data &&
+                data.map((i: IProduct) => {
                   return (
                     <MenuItem key={i.product_id} data-id={i.product_id} data-price={i.price} value={i.product_name}>
                       {i.product_name}

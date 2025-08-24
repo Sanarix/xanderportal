@@ -13,19 +13,22 @@ import { useContext, useEffect, useState } from 'react';
 import { red } from '@mui/material/colors';
 import { EditModalProps } from './EditModal.types';
 import { getNumberValue } from '@/utils/mappers';
-import { getProductsNames } from '@/functions/getProducts';
 import { ModalContext } from '@/App';
-import { useChangeProductMutation, useDeleteProductMutation } from '@/features/products/productsSlice';
+import {
+  useChangeProductMutation,
+  useDeleteProductMutation,
+  useGetProductsQuery,
+} from '@/features/products/productsSlice';
 import { IProduct } from '@/types';
 
 export function EditModal({ item }: EditModalProps) {
   const [currentProductName, setCurrentProductName] = useState<string>('');
   const [count, setCount] = useState(item?.count);
-  const [products, setProducts] = useState([]);
   const { handleModalClose } = useContext(ModalContext);
   const [changeProduct] = useChangeProductMutation();
   const [deleteProduct] = useDeleteProductMutation();
   const itemId = item?.id;
+  const { data } = useGetProductsQuery(null);
 
   const DeleteButton = styled(Button)({
     backgroundColor: red[500],
@@ -33,23 +36,15 @@ export function EditModal({ item }: EditModalProps) {
   });
 
   useEffect(() => {
-    getProductsNames()
-      .then((data) => data.json())
-      .then((products) => {
-        setProducts(products);
-      });
-  }, []);
-
-  useEffect(() => {
-    if (products.length > 0 && item?.product_name) {
-      const productExists = products.some((p: IProduct) => p.product_name === item.product_name);
+    if (data.length > 0 && item?.product_name) {
+      const productExists = data.some((p: IProduct) => p.product_name === item.product_name);
       if (productExists) {
         setCurrentProductName(item.product_name);
       } else {
         setCurrentProductName('');
       }
     }
-  }, [products, item?.product_name]);
+  }, [data, item?.product_name]);
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
@@ -84,8 +79,8 @@ export function EditModal({ item }: EditModalProps) {
         <form className="addWorkModal-form" onSubmit={handleSubmit}>
           <FormControl>
             <Select value={currentProductName} onChange={handleProductChange} name="productName">
-              {products &&
-                products.map((i: IProduct) => {
+              {data &&
+                data.map((i: IProduct) => {
                   return (
                     <MenuItem key={i.product_id} data-id={i.product_id} data-price={i.price} value={i.product_name}>
                       {i.product_name}

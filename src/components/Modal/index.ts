@@ -4,3 +4,4 @@ export * from './EditModal';
 export * from './EditProductModal';
 export * from './AddProductModal';
 export * from './AddWorkerModal';
+export * from './EditWorkerModal';
