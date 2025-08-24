@@ -1,5 +1,6 @@
 import { Box, Typography, TextField, Button } from '@mui/material';
 import { useState } from 'react';
+import { useAddProductMutation } from '@/features/products/productsSlice';
 
 interface IAddProductModal {
   onClose: () => void;
@@ -8,12 +9,29 @@ interface IAddProductModal {
 export function AddProductModal({ onClose }: IAddProductModal) {
   const [productName, setProductName] = useState('');
   const [productPrice, setProductPrice] = useState<string>('');
+  const [addProduct] = useAddProductMutation();
+
   const handleChangeName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setProductName(e.target.value);
   };
+
   const handleChangePrice = (e: React.ChangeEvent<HTMLInputElement>) => {
     setProductPrice(e.target.value);
   };
+
+  const handleAddProduct = async () => {
+    if (!productName || !productPrice) {
+      return;
+    }
+    const product = {
+      productName,
+      productPrice,
+    };
+    await addProduct(product).then(() => {
+      onClose();
+    });
+  };
+
   return (
     <Box
       sx={{
@@ -58,7 +76,7 @@ export function AddProductModal({ onClose }: IAddProductModal) {
             type="number"></TextField>
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
-          <Button variant="contained" color="success" sx={{ width: '40%' }}>
+          <Button variant="contained" color="success" sx={{ width: '40%' }} onClick={handleAddProduct}>
             Добавить
           </Button>
           <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>

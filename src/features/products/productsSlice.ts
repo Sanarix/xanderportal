@@ -36,6 +36,7 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
         url: '/products',
         method: 'GET',
       }),
+      providesTags: ['Product'],
     }),
 
     addCompletedWork: builder.mutation({
@@ -48,26 +49,26 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
     }),
 
     addProduct: builder.mutation({
-      query: (body) => ({
-        url: 'product/add',
+      query: (product) => ({
+        url: 'products/add',
         method: 'POST',
-        body,
+        body: product,
       }),
       invalidatesTags: ['Product'],
     }),
 
     editProduct: builder.mutation({
-      query: ({ body, itemId }) => ({
-        url: `/product/edit/${itemId}`,
-        method: 'PATCH',
-        body,
+      query: (product) => ({
+        url: `/products/edit`,
+        method: 'PUT',
+        body: product,
       }),
       invalidatesTags: ['Product'],
     }),
 
     deleteProduct: builder.mutation({
-      query: (itemId) => ({
-        url: `/product/delete/${itemId}`,
+      query: (productId) => ({
+        url: `/products/delete/${productId}`,
         method: 'DELETE',
       }),
       invalidatesTags: ['Product'],

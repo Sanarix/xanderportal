@@ -1,4 +1,4 @@
-import { Box, Button, TextField, Typography } from '@mui/material';
+import { Box, Button, Divider, Stack, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
 import { IWorker } from '@/types/user';
 import { useEditWorkerMutation, useDeleteWorkerMutation } from '@/features/users/usersSlice';
@@ -44,7 +44,7 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
     }
 
     if (!changedFields.name && !changedFields.pass) {
-      return;
+      onClose();
     }
 
     await editWorker(editedWorker).then(() => {
@@ -57,7 +57,6 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
       onClose();
     });
   };
-
   return (
     <Box
       sx={{
@@ -66,21 +65,15 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
         justifyContent: 'space-around',
         alignContent: 'center',
         height: '100%',
+        p: 2,
       }}>
-      <Typography align="center" variant="h5">
+      <Typography align="center" variant="h5" mb="1em">
         Редактировать профиль рабочего
       </Typography>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-around',
-          alignContent: 'center',
-          height: '80%',
-        }}>
-        <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+      <Box>
+        <Stack spacing={2} sx={{ mb: 2 }}>
           <TextField
-            label={'Имя рабочего (логин)'}
+            label={'Имя (логин)'}
             autoComplete="off"
             value={workerName}
             onChange={handleChangeWorkerName}></TextField>
@@ -100,23 +93,21 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
             type="number"
             value={workerPass}
             onChange={handleChangeWorkerPass}></TextField>
-        </Box>
-        <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
-          <Button variant="contained" color="success" sx={{ width: '40%' }} onClick={() => handleEditWorker(worker)}>
-            Редактировать
+        </Stack>
+        <Stack spacing={2} direction="column">
+          <Button variant="contained" color="primary" onClick={() => handleEditWorker(worker)}>
+            Сохранить изменения
           </Button>
-          <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>
-            Отменить
+          <Divider />
+          <Button
+            variant="outlined"
+            color="error"
+            onClick={() => {
+              handleDeleteWorker(worker);
+            }}>
+            Удалить аккаунт
           </Button>
-        </Box>
-        <Button
-          variant="contained"
-          color="error"
-          onClick={() => {
-            handleDeleteWorker(worker);
-          }}>
-          Удалить аккаунт
-        </Button>
+        </Stack>
       </Box>
     </Box>
   );

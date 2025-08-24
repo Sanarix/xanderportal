@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import Button from '@mui/material/Button';
 import { AddWorkModalProps } from './AddWorkModal.types';
-import { useAddCompletedWorkMutation, useGetProductsQuery } from '@/features/products';
+import { useAddCompletedWorkMutation, useGetProductsQuery } from '@/features/products/productsSlice';
 import { getNumberValue } from '@/utils/mappers';
 import { ModalContext } from '@/App';
 import { IProduct } from '@/types';

@@ -15,7 +15,7 @@ import { EditModalProps } from './EditModal.types';
 import { getNumberValue } from '@/utils/mappers';
 import { ModalContext } from '@/App';
 import {
-  useChangeProductMutation,
+  useEditProductMutation,
   useDeleteProductMutation,
   useGetProductsQuery,
 } from '@/features/products/productsSlice';
@@ -25,7 +25,7 @@ export function EditModal({ item }: EditModalProps) {
   const [currentProductName, setCurrentProductName] = useState<string>('');
   const [count, setCount] = useState(item?.count);
   const { handleModalClose } = useContext(ModalContext);
-  const [changeProduct] = useChangeProductMutation();
+  const [editProduct] = useEditProductMutation();
   const [deleteProduct] = useDeleteProductMutation();
   const itemId = item?.id;
   const { data } = useGetProductsQuery(null);
@@ -52,7 +52,7 @@ export function EditModal({ item }: EditModalProps) {
       product_name: currentProductName,
       count: count,
     };
-    changeProduct({ body, itemId }).then(() => {
+    editProduct({ body, itemId }).then(() => {
       handleModalClose();
     });
   }

@@ -1,5 +1,7 @@
-import { Box, Button, TextField, Typography } from '@mui/material';
+import { Box, Button, Divider, Stack, TextField, Typography } from '@mui/material';
+import { useState } from 'react';
 import { IProduct } from '@/types';
+import { useEditProductMutation, useDeleteProductMutation } from '@/features/products/productsSlice';
 
 interface EditProductModalProps {
   product: IProduct;
@@ -7,6 +9,60 @@ interface EditProductModalProps {
 }
 
 export function EditProductModal({ product, onClose }: EditProductModalProps) {
+  const [productName, setProductName] = useState(product.product_name);
+  const [productPrice, setProductPrice] = useState(String(product.price));
+  const [changedFields, setChangedFields] = useState<{ productName: boolean; price: boolean }>({
+    productName: false,
+    price: false,
+  });
+
+  const handleChangeProductName = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setProductName(e.target.value);
+    setChangedFields((prev) => ({ ...prev, productName: true }));
+  };
+
+  const handleChangeProductPrice = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setProductPrice(e.target.value);
+    setChangedFields((prev) => ({ ...prev, price: true }));
+  };
+  const [editProduct] = useEditProductMutation();
+  const [deleteProduct] = useDeleteProductMutation();
+
+  const handleEditProduct = async () => {
+    interface IEditedProduct {
+      productId: number;
+      productName: undefined | string;
+      productPrice: undefined | number;
+    }
+    const editedProduct: IEditedProduct = {
+      productId: product.product_id,
+      productName: undefined,
+      productPrice: undefined,
+    };
+
+    if (changedFields.productName) {
+      editedProduct.productName = productName;
+    }
+
+    if (changedFields.price) {
+      editedProduct.productPrice = Number(productPrice);
+    }
+
+    if (!changedFields.productName && !changedFields.price) {
+      onClose();
+    }
+
+    await editProduct(editedProduct).then(() => {
+      onClose();
+    });
+  };
+
+  const handleDeleteProduct = async (productId: number) => {
+    await deleteProduct(productId).then(() => {
+      onClose();
+    });
+  };
+
   return (
     <Box
       sx={{
@@ -16,32 +72,32 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
         alignContent: 'center',
         height: '100%',
       }}>
-      <Typography align="center" variant="h5">
+      <Typography align="center" variant="h5" mb={'1em'}>
         Редактировать продукт
       </Typography>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-around',
-          alignContent: 'center',
-          height: '80%',
-        }}>
-        <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-          <TextField label={'Имя продукта'} value={product.product_name}></TextField>
-          <TextField label={'Цена за штуку'} value={product.price}></TextField>
-        </Box>
-        <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
-          <Button variant="contained" color="success" sx={{ width: '40%' }}>
-            Редактировать
+      <Box>
+        <Stack spacing={2} sx={{ mb: 2 }}>
+          <TextField label={'Имя продукта'} value={productName} onChange={handleChangeProductName}></TextField>
+          <TextField
+            label={'Цена за единицу'}
+            value={productPrice}
+            onChange={handleChangeProductPrice}
+            type="number"></TextField>
+        </Stack>
+        <Stack spacing={2} direction="column">
+          <Button variant="contained" color="primary" onClick={handleEditProduct}>
+            Сохранить изменения
           </Button>
-          <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>
-            Отменить
+          <Divider />
+          <Button
+            variant="outlined"
+            color="error"
+            onClick={() => {
+              handleDeleteProduct(product.product_id);
+            }}>
+            Удалить
           </Button>
-        </Box>
-        <Button variant="contained" color="error">
-          Удалить
-        </Button>
+        </Stack>
       </Box>
     </Box>
   );
