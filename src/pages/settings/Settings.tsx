@@ -3,6 +3,7 @@ import {
   AccordionDetails,
   AccordionSummary,
   Box,
+  Button,
   Divider,
   IconButton,
   List,
@@ -62,11 +63,11 @@ export function Settings() {
         <AccordionDetails>
           <ListItem>
             <ListItemText>
-              <Typography variant="h6">Добавить рабочего</Typography>
+              <Button variant="contained" color="primary" onClick={handleOpenAddWorkerModal}>
+                <AddIcon />
+                Добавить рабочего
+              </Button>
             </ListItemText>
-            <IconButton edge="end" aria-label="comments" onClick={handleOpenAddWorkerModal}>
-              <AddIcon />
-            </IconButton>
           </ListItem>
           <Divider />
           <List>
@@ -95,11 +96,11 @@ export function Settings() {
           <List>
             <ListItem>
               <ListItemText>
-                <Typography variant="h6">Добавить продукт</Typography>
+                <Button variant="contained" color="primary" onClick={handleOpenAddProductModal}>
+                  <AddIcon />
+                  Добавить продукт
+                </Button>
               </ListItemText>
-              <IconButton edge="end" aria-label="comments" onClick={handleOpenAddProductModal}>
-                <AddIcon />
-              </IconButton>
             </ListItem>
             <Divider />
           </List>
