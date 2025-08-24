@@ -1,7 +1,7 @@
 import { Box, Modal, ModalProps, useMediaQuery } from '@mui/material';
 import { useContext } from 'react';
-import { ModalContext } from '../../App';
-import { ModalContextProps } from '../../types/modal';
+import { ModalContext } from '@/App';
+import { ModalContextProps } from '@/types/modal';
 
 export function ModalComponent({ children }: ModalProps) {
   const { isOpenModal, handleModalClose }: ModalContextProps = useContext(ModalContext);
