@@ -2,6 +2,8 @@ import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
+  Box,
+  Divider,
   IconButton,
   List,
   ListItem,
@@ -12,10 +14,10 @@ import {
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import EditIcon from '@mui/icons-material/Edit';
 import { useContext } from 'react';
-import { IWorker } from 'types/user';
-import { IProduct } from 'types/item';
-import { ModalContextProps } from 'types/modal';
-import { EditProductModal } from 'components/Modal';
+import { IWorker } from '@/types/user';
+import { IProduct } from '@/types/item';
+import { ModalContextProps } from '@/types/modal';
+import { EditProductModal } from '@/components/Modal';
 import { useGetWorkersListQuery } from '@/features/users/usersSlice';
 import { useGetProductsQuery } from '@/features/products/productsSlice';
 import { ModalContext } from '@/App';
@@ -54,14 +56,17 @@ export function Settings() {
         <AccordionDetails>
           <List>
             {products &&
-              products.map((product: IProduct) => {
+              products.map((product: IProduct, i: number) => {
                 return (
-                  <ListItem key={product.product_id}>
-                    <ListItemText>{product.product_name}</ListItemText>
-                    <IconButton edge="end" aria-label="comments" onClick={() => handleClick(product)}>
-                      <EditIcon />
-                    </IconButton>
-                  </ListItem>
+                  <Box key={product.product_id}>
+                    <ListItem>
+                      <ListItemText>{product.product_name}</ListItemText>
+                      <IconButton edge="end" aria-label="comments" onClick={() => handleClick(product)}>
+                        <EditIcon />
+                      </IconButton>
+                    </ListItem>
+                    {i + 1 !== products.length && <Divider />}
+                  </Box>
                 );
               })}
           </List>
