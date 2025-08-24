@@ -31,7 +31,7 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
         method: 'GET',
       }),
     }),
-    addProduct: builder.mutation({
+    addWork: builder.mutation({
       query: (body) => ({
         url: '/planner/works',
         method: 'POST',
@@ -39,9 +39,9 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Product'],
     }),
-    changeProduct: builder.mutation({
+    editProduct: builder.mutation({
       query: ({ body, itemId }) => ({
-        url: `/planner/${itemId}`,
+        url: `/product/edit/${itemId}`,
         method: 'PATCH',
         body,
       }),
@@ -49,7 +49,7 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
     }),
     deleteProduct: builder.mutation({
       query: (itemId) => ({
-        url: `/planner/${itemId}`,
+        url: `/product/delete/${itemId}`,
         method: 'DELETE',
       }),
       invalidatesTags: ['Product'],
@@ -65,7 +65,7 @@ export const {
   useLazyGetLastWeekPlannerQuery,
   useLazyGetLastMonthPlannerQuery,
   useGetProductsQuery,
-  useAddProductMutation,
-  useChangeProductMutation,
+  useAddWorkMutation,
+  useEditProductMutation,
   useDeleteProductMutation,
 } = apiSliceWithPlanner;

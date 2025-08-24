@@ -11,7 +11,7 @@ import {
 } from '@mui/material';
 import Button from '@mui/material/Button';
 import { AddWorkModalProps } from './AddWorkModal.types';
-import { useAddProductMutation, useGetProductsQuery } from '@/features/products/productsSlice';
+import { useAddWorkMutation, useGetProductsQuery } from '@/features/products';
 import { getNumberValue } from '@/utils/mappers';
 import { ModalContext } from '@/App';
 import { IProduct } from '@/types';
@@ -22,7 +22,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
   const [currentProduct, setCurrentProduct] = useState('');
   const [quantity, setQuantity] = useState('');
   const { handleModalClose } = useContext(ModalContext);
-  const [addProduct] = useAddProductMutation();
+  const [addCompletedWork] = useAddWorkMutation();
   const { data } = useGetProductsQuery(null);
 
   const handleProductChange = (event: SelectChangeEvent) => {
@@ -48,7 +48,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
       count: getNumberValue(target.quantity.value),
     };
 
-    await addProduct(productInfo).then(() => {
+    await addCompletedWork(productInfo).then(() => {
       handleModalClose();
     });
   }
