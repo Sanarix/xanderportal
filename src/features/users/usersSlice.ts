@@ -21,7 +21,7 @@ export const apiSliceWithWorkersList = apiSlice.injectEndpoints({
     editWorker: builder.mutation({
       query: (worker) => ({
         url: '/users/editWorker',
-        method: 'POST',
+        method: 'PUT',
         body: worker,
       }),
       invalidatesTags: ['Workers'],
