@@ -1,7 +1,7 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
-import { apiSlice } from '../api/apiSlice';
+import { apiSlice } from '../app/api';
 import authReducer from '../features/auth/authSlice';
 
 const persistConfig = {

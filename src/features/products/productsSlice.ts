@@ -1,4 +1,4 @@
-import { apiSlice } from '@/api/apiSlice';
+import { apiSlice } from '@/app/api';
 
 export const apiSliceWithPlanner = apiSlice.injectEndpoints({
   overrideExisting: true,

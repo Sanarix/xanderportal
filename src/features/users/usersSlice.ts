@@ -1,4 +1,4 @@
-import { apiSlice } from '@/api/apiSlice';
+import { apiSlice } from '@/app/api';
 
 export const apiSliceWithWorkersList = apiSlice.injectEndpoints({
   overrideExisting: true,
