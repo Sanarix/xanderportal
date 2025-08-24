@@ -1,6 +1,7 @@
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
 import { IWorker } from '@/types/user';
+import { useEditWorkerMutation } from '@/features/users/usersSlice';
 
 interface IEditWorkerModalProps {
   worker: IWorker;
@@ -10,12 +11,46 @@ interface IEditWorkerModalProps {
 export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
   const [workerName, setWorkerName] = useState(worker.userName);
   const [workerPass, setWorkerPass] = useState(worker.password);
+  const [changedFields, setChangedFields] = useState<{ name: boolean; pass: boolean }>({ name: false, pass: false });
+  const [editWorker] = useEditWorkerMutation();
   const handleChangeWorkerName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setWorkerName(e.target.value);
+    setChangedFields((prev) => ({ ...prev, name: true }));
   };
   const handleChangeWorkerPass = (e: React.ChangeEvent<HTMLInputElement>) => {
     setWorkerPass(e.target.value);
+    setChangedFields((prev) => ({ ...prev, pass: true }));
   };
+
+  const handleEditWorker = async (worker: IWorker) => {
+    interface IEditedWorker {
+      userId: number;
+      userName: undefined | string;
+      password: undefined | string;
+    }
+    const editedWorker: IEditedWorker = {
+      userId: worker.id,
+      userName: undefined,
+      password: undefined,
+    };
+
+    if (changedFields.name) {
+      editedWorker.userName = workerName;
+    }
+
+    if (changedFields.pass) {
+      editedWorker.password = workerPass;
+    }
+
+    if (!changedFields.name && !changedFields.pass) {
+      return;
+    }
+
+    await editWorker(editedWorker).then(() => {
+      onClose();
+    });
+  };
+
   return (
     <Box
       sx={{
@@ -60,8 +95,8 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
             onChange={handleChangeWorkerPass}></TextField>
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
-          <Button variant="contained" color="success" sx={{ width: '40%' }}>
-            Добавить
+          <Button variant="contained" color="success" sx={{ width: '40%' }} onClick={() => handleEditWorker(worker)}>
+            Редактировать
           </Button>
           <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>
             Отменить
