@@ -1,7 +1,7 @@
 import { Box, Button, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
 import { IWorker } from '@/types/user';
-import { useEditWorkerMutation } from '@/features/users/usersSlice';
+import { useEditWorkerMutation, useDeleteWorkerMutation } from '@/features/users/usersSlice';
 
 interface IEditWorkerModalProps {
   worker: IWorker;
@@ -13,6 +13,7 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
   const [workerPass, setWorkerPass] = useState(worker.password);
   const [changedFields, setChangedFields] = useState<{ name: boolean; pass: boolean }>({ name: false, pass: false });
   const [editWorker] = useEditWorkerMutation();
+  const [deleteWorker] = useDeleteWorkerMutation();
   const handleChangeWorkerName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setWorkerName(e.target.value);
     setChangedFields((prev) => ({ ...prev, name: true }));
@@ -47,6 +48,12 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
     }
 
     await editWorker(editedWorker).then(() => {
+      onClose();
+    });
+  };
+
+  const handleDeleteWorker = async (worker: IWorker) => {
+    await deleteWorker(worker.id).then(() => {
       onClose();
     });
   };
@@ -102,6 +109,14 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
             Отменить
           </Button>
         </Box>
+        <Button
+          variant="contained"
+          color="error"
+          onClick={() => {
+            handleDeleteWorker(worker);
+          }}>
+          Удалить аккаунт
+        </Button>
       </Box>
     </Box>
   );

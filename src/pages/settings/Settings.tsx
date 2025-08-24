@@ -21,6 +21,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import EditIcon from '@mui/icons-material/Edit';
 import AddIcon from '@mui/icons-material/Add';
 import { useContext } from 'react';
+import PersonRemoveIcon from '@mui/icons-material/PersonRemove';
 import { IWorker } from '@/types/user';
 import { IProduct } from '@/types/item';
 import { ModalContextProps } from '@/types/modal';
