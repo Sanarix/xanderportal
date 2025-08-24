@@ -31,7 +31,7 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
         method: 'GET',
       }),
     }),
-    addWork: builder.mutation({
+    addCompletedWork: builder.mutation({
       query: (body) => ({
         url: '/planner/works',
         method: 'POST',
@@ -65,7 +65,7 @@ export const {
   useLazyGetLastWeekPlannerQuery,
   useLazyGetLastMonthPlannerQuery,
   useGetProductsQuery,
-  useAddWorkMutation,
+  useAddCompletedWorkMutation,
   useEditProductMutation,
   useDeleteProductMutation,
 } = apiSliceWithPlanner;
