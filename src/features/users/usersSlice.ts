@@ -10,7 +10,31 @@ export const apiSliceWithWorkersList = apiSlice.injectEndpoints({
       }),
       providesTags: ['Workers'],
     }),
+    addWorker: builder.mutation({
+      query: (newWorker) => ({
+        url: '/users/addWorker',
+        method: 'POST',
+        body: newWorker,
+      }),
+      invalidatesTags: ['Workers'],
+    }),
+    editWorker: builder.mutation({
+      query: (worker) => ({
+        url: '/users/editWorker',
+        method: 'POST',
+        body: worker,
+      }),
+      invalidatesTags: ['Workers'],
+    }),
+    deleteWorker: builder.mutation({
+      query: (workerId) => ({
+        url: `/users/deleteUser/${workerId}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: ['Workers'],
+    }),
   }),
 });
 
-export const { useGetWorkersListQuery } = apiSliceWithWorkersList;
+export const { useGetWorkersListQuery, useAddWorkerMutation, useEditWorkerMutation, useDeleteWorkerMutation } =
+  apiSliceWithWorkersList;

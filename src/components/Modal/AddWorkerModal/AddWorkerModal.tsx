@@ -1,5 +1,6 @@
 import { Box, Typography, TextField, Button } from '@mui/material';
 import { useState } from 'react';
+import { useAddWorkerMutation } from '@/features/users/usersSlice';
 
 interface IAddWorkerModal {
   onClose: () => void;
@@ -8,11 +9,29 @@ interface IAddWorkerModal {
 export function AddWorkerModal({ onClose }: IAddWorkerModal) {
   const [workerName, setWorkerName] = useState('');
   const [workerPass, setWorkerPass] = useState<string>('');
+  const [addWorker] = useAddWorkerMutation();
   const handleChangeName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setWorkerName(e.target.value);
   };
   const handleChangePass = (e: React.ChangeEvent<HTMLInputElement>) => {
     setWorkerPass(e.target.value);
+  };
+  const handleCreateWorker = async () => {
+    //Проверка на пустые строки
+    if (!workerName || !workerPass) {
+      return;
+    }
+    //Проверка на соответствие требованиям пароля
+    if (workerPass.length < 6) {
+      return;
+    }
+    const newWorker = {
+      userName: workerName,
+      password: workerPass,
+    };
+    await addWorker(newWorker).then(() => {
+      onClose();
+    });
   };
   return (
     <Box
@@ -58,7 +77,7 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
             type="number"></TextField>
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
-          <Button variant="contained" color="success" sx={{ width: '40%' }}>
+          <Button variant="contained" color="success" sx={{ width: '40%' }} onClick={handleCreateWorker}>
             Добавить
           </Button>
           <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>
