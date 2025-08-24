@@ -60,7 +60,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
       </Typography>
       <Box className="addWorkModal-form-container" mt={'1em'}>
         <form className="addWorkModal-form" onSubmit={addWork}>
-          <FormControl>
+          <FormControl sx={{ mb: '1em' }}>
             <InputLabel id="demo-simple-select-filled-label">Тип</InputLabel>
             <Select value={currentProduct} onChange={handleProductChange} name="productName">
               {data &&
@@ -73,7 +73,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
                 })}
             </Select>
           </FormControl>
-          <FormControl>
+          <FormControl sx={{ mb: '2em' }}>
             <TextField
               autoComplete="off"
               required
