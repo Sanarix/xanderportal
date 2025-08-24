@@ -84,6 +84,7 @@ export const {
   useLazyGetLastMonthPlannerQuery,
   useGetProductsQuery,
   useAddCompletedWorkMutation,
+  useAddProductMutation,
   useEditProductMutation,
   useDeleteProductMutation,
 } = apiSliceWithPlanner;
