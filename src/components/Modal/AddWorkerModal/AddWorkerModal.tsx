@@ -22,7 +22,7 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
       return;
     }
     //Проверка на соответствие требованиям пароля
-    if (workerPass.length < 6) {
+    if (workerPass.length < 5) {
       return;
     }
     const newWorker = {
