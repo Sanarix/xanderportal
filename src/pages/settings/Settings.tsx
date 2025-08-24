@@ -24,7 +24,7 @@ import { useContext } from 'react';
 import { IWorker } from '@/types/user';
 import { IProduct } from '@/types/item';
 import { ModalContextProps } from '@/types/modal';
-import { EditProductModal, AddProductModal, AddWorkerModal } from '@/components/Modal';
+import { EditProductModal, AddProductModal, AddWorkerModal, EditWorkerModal } from '@/components/Modal';
 import { useGetWorkersListQuery } from '@/features/users/usersSlice';
 import { useGetProductsQuery } from '@/features/products/productsSlice';
 import { ModalContext } from '@/App';
@@ -38,13 +38,18 @@ export function Settings() {
     handleModalOpen();
   };
 
+  const handleEditProduct = (product: IProduct) => {
+    setModalBody(<EditProductModal product={product} onClose={handleModalClose} />);
+    handleModalOpen();
+  };
+
   const handleOpenAddWorkerModal = () => {
     setModalBody(<AddWorkerModal onClose={handleModalClose} />);
     handleModalOpen();
   };
 
-  const handleEditProduct = (product: IProduct) => {
-    setModalBody(<EditProductModal product={product} onClose={handleModalClose} />);
+  const handleOpenEditWorkerModal = (worker: IWorker) => {
+    setModalBody(<EditWorkerModal worker={worker} onClose={handleModalClose} />);
     handleModalOpen();
   };
   return (
@@ -70,7 +75,7 @@ export function Settings() {
                   <Box key={worker.id}>
                     <ListItem>
                       <ListItemText>{worker.userName}</ListItemText>
-                      <IconButton edge="end" aria-label="comments">
+                      <IconButton edge="end" aria-label="comments" onClick={() => handleOpenEditWorkerModal(worker)}>
                         <EditIcon />
                       </IconButton>
                     </ListItem>
