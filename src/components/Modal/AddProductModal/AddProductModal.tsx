@@ -36,7 +36,7 @@ export function AddProductModal({ onClose }: IAddProductModal) {
         }}>
         <Box sx={{ display: 'flex', justifyContent: 'center' }}>
           <TextField
-            label={'Имя продукта'}
+            label={'Название продукта'}
             value={productName}
             onChange={handleChangeName}
             autoComplete="off"></TextField>
@@ -61,7 +61,7 @@ export function AddProductModal({ onClose }: IAddProductModal) {
           <Button variant="contained" color="success" sx={{ width: '40%' }}>
             Добавить
           </Button>
-          <Button variant="contained" color="error" onClick={onClose} sx={{ width: '40%' }}>
+          <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>
             Отменить
           </Button>
         </Box>

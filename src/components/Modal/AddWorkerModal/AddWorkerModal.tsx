@@ -61,7 +61,7 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
           <Button variant="contained" color="success" sx={{ width: '40%' }}>
             Добавить
           </Button>
-          <Button variant="contained" color="error" onClick={onClose} sx={{ width: '40%' }}>
+          <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>
             Отменить
           </Button>
         </Box>

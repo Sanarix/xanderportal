@@ -35,10 +35,13 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
           <Button variant="contained" color="success" sx={{ width: '40%' }}>
             Редактировать
           </Button>
-          <Button variant="contained" color="error" onClick={onClose} sx={{ width: '40%' }}>
+          <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>
             Отменить
           </Button>
         </Box>
+        <Button variant="contained" color="error">
+          Удалить
+        </Button>
       </Box>
     </Box>
   );
