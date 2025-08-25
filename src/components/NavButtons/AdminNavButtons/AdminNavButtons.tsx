@@ -8,7 +8,6 @@ export function AdminNavButtons() {
           <ListItem>
             <ListItemButton>
               <Link to="/">Главная</Link>
-              {/* <NavButton to={'/'}>Главная</NavButton> */}
             </ListItemButton>
           </ListItem>
           <ListItem>

@@ -12,15 +12,15 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
     }),
 
     getYesterdayPlanner: builder.query({
-      query: () => 'planner/yesterday',
+      query: () => '/planner/yesterday',
     }),
 
     getLastWeekPlanner: builder.query({
-      query: () => 'planner/lastWeek',
+      query: () => '/planner/lastWeek',
     }),
 
     getLastMonthPlanner: builder.query({
-      query: () => 'planner/lastMonth',
+      query: () => '/planner/lastMonth',
     }),
 
     getTodayPlannerByUserId: builder.query({
