@@ -31,7 +31,7 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
     }
     const editedWorker: IEditedWorker = {
       userId: worker.id,
-      userName: undefined,
+      userName: worker.userName,
       password: undefined,
     };
 
