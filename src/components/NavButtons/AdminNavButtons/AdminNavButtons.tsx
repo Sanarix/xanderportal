@@ -6,34 +6,28 @@ export function AdminNavButtons() {
       <nav className="admin-nav">
         <List>
           <ListItem>
-            <ListItemButton>
-              <Link to="/">Главная</Link>
-              {/* <NavButton to={'/'}>Главная</NavButton> */}
+            <ListItemButton component={Link} to="/">
+              Главная
             </ListItemButton>
           </ListItem>
           <ListItem>
-            <ListItemButton>
-              <Link to="/work">Работа</Link>
+            <ListItemButton component={Link} to="/work">
+              Работа
             </ListItemButton>
           </ListItem>
           <ListItem>
-            <ListItemButton>
-              <Link to="/report">Отчёт</Link>
+            <ListItemButton component={Link} to="/report">
+              Отчёт
             </ListItemButton>
           </ListItem>
           <ListItem>
-            <ListItemButton>
-              <Link to="/payments">Выплаты</Link>
+            <ListItemButton component={Link} to="/payments">
+              Выплаты
             </ListItemButton>
           </ListItem>
           <ListItem>
-            <ListItemButton>
-              <Link to="/settings">Настройки</Link>
-            </ListItemButton>
-          </ListItem>
-          <ListItem>
-            <ListItemButton>
-              <Link to="/work">Работа</Link>
+            <ListItemButton component={Link} to="/settings">
+              Настройки
             </ListItemButton>
           </ListItem>
         </List>
