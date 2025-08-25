@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Box, CircularProgress, styled, Tab, Tabs, Typography } from '@mui/material';
 import {
   useLazyGetLastMonthPlannerQuery,
@@ -40,6 +40,10 @@ export function AdminHomePage() {
       setLoadedLastMonth(true);
     }
   };
+
+  useEffect(() => {
+    console.log(lastMonthPlannerList);
+  }, [lastMonthPlannerList]);
 
   function CustomTabPanel(props: TabPanelProps) {
     const { children, value, index, ...other } = props;

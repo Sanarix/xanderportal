@@ -1,9 +1,10 @@
 import { Typography, TableContainer, Paper, Table, TableHead, TableRow, TableCell, TableBody } from '@mui/material';
 import { IPlannerItem } from 'pages/adminHomePage/AdminHomePage.types';
+import { IProduct } from 'types/item';
 
 interface AdminsWorkListProps {
   header: string;
-  planner: [];
+  planner: IProduct[];
 }
 
 export default function AdminsWorkList({ header, planner }: AdminsWorkListProps) {
@@ -21,11 +22,11 @@ export default function AdminsWorkList({ header, planner }: AdminsWorkListProps)
             </TableRow>
           </TableHead>
           <TableBody>
-            {planner.map((line: IPlannerItem) => {
+            {planner.map((product: IPlannerItem) => {
               return (
-                <TableRow key={line.id}>
-                  <TableCell align="center">{line.product_name}</TableCell>
-                  <TableCell align="center">{line.count} шт.</TableCell>
+                <TableRow key={product.id}>
+                  <TableCell align="center">{product.product_name}</TableCell>
+                  <TableCell align="center">{product.count} шт.</TableCell>
                 </TableRow>
               );
             })}
