@@ -45,6 +45,7 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
 
     if (!changedFields.name && !changedFields.pass) {
       onClose();
+      return;
     }
 
     await editWorker(editedWorker).then(() => {

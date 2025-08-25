@@ -2,7 +2,6 @@ import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
-  Box,
   Button,
   Divider,
   IconButton,
@@ -22,7 +21,6 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import EditIcon from '@mui/icons-material/Edit';
 import AddIcon from '@mui/icons-material/Add';
 import { useContext } from 'react';
-import PersonRemoveIcon from '@mui/icons-material/PersonRemove';
 import { IWorker } from '@/types/user';
 import { IProduct } from '@/types/item';
 import { ModalContextProps } from '@/types/modal';
@@ -70,22 +68,37 @@ export function Settings() {
             </ListItemText>
           </ListItem>
           <Divider />
-          <List>
-            {workers &&
-              workers.map((worker: IWorker, i: number) => {
-                return (
-                  <Box key={worker.id}>
-                    <ListItem>
-                      <ListItemText>{worker.userName}</ListItemText>
-                      <IconButton edge="end" aria-label="comments" onClick={() => handleOpenEditWorkerModal(worker)}>
-                        <EditIcon />
-                      </IconButton>
-                    </ListItem>
-                    {i + 1 !== workers.length && <Divider />}
-                  </Box>
-                );
-              })}
-          </List>
+          <TableContainer>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell align="center">Логин</TableCell>
+                  <TableCell align="center">Редактировать</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {workers &&
+                  workers.map((worker: IWorker, i: number) => {
+                    return (
+                      <TableRow key={worker.id}>
+                        <TableCell align="center">
+                          <ListItemText>{worker.userName}</ListItemText>
+                        </TableCell>
+                        <TableCell align="center">
+                          <IconButton
+                            edge="end"
+                            aria-label="comments"
+                            onClick={() => handleOpenEditWorkerModal(worker)}>
+                            <EditIcon />
+                          </IconButton>
+                        </TableCell>
+                        {i + 1 !== workers.length && <Divider />}
+                      </TableRow>
+                    );
+                  })}
+              </TableBody>
+            </Table>
+          </TableContainer>
         </AccordionDetails>
       </Accordion>
       <Accordion>
