@@ -36,7 +36,7 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
     }
     const editedProduct: IEditedProduct = {
       productId: product.product_id,
-      productName: undefined,
+      productName: product.product_name,
       productPrice: undefined,
     };
 
@@ -50,6 +50,7 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
 
     if (!changedFields.productName && !changedFields.price) {
       onClose();
+      return;
     }
 
     await editProduct(editedProduct).then(() => {
