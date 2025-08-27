@@ -14,11 +14,11 @@ import {
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { Edit } from '@mui/icons-material';
-import { useGetTodayPlannerByUserIdQuery } from '../../features/products/productsSlice';
-import { ModalContext } from '../../App';
-import { ModalContextProps, IProduct } from '../../types';
-import { AddWorkModal, EditModal } from '../../components';
 import { WorkerHomePageProps } from './WorkerHomePageProps.types';
+import { useGetTodayPlannerByUserIdQuery } from '@/features/planner/plannerSlice';
+import { ModalContext } from '@/App';
+import { ModalContextProps, IProduct } from '@/types';
+import { AddWorkModal, EditModal } from '@/components';
 
 export function WorkerHomePage({ user }: WorkerHomePageProps) {
   const { handleModalOpen, setModalBody }: ModalContextProps = useContext(ModalContext);

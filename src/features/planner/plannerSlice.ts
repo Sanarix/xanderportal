@@ -12,17 +12,19 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
       invalidatesTags: ['Product'],
     }),
     editCompletedWork: builder.mutation({
-      query: ({ body, workId }) => ({
-        url: `/planner/edit/${workId}`,
+      query: ({ body, itemId }) => ({
+        url: `/planner/edit/${itemId}`,
         method: 'PATCH',
         body,
       }),
+      invalidatesTags: ['Product'],
     }),
     deleteCompletedWork: builder.mutation({
       query: (workId) => ({
         url: `/planner/delete/${workId}`,
         method: 'DELETE',
       }),
+      invalidatesTags: ['Product'],
     }),
     getPlanner: builder.query({
       query: () => '/planner',
@@ -55,13 +57,13 @@ export const apiSliceWithPlanner = apiSlice.injectEndpoints({
 });
 
 export const {
-  useAddCompletedWorkMutation,
-  useEditCompletedWorkMutation,
-  useDeleteCompletedWorkMutation,
   useGetPlannerQuery,
   useGetTodayPlannerQuery,
   useGetTodayPlannerByUserIdQuery,
   useLazyGetYesterdayPlannerQuery,
   useLazyGetLastWeekPlannerQuery,
   useLazyGetLastMonthPlannerQuery,
+  useAddCompletedWorkMutation,
+  useEditCompletedWorkMutation,
+  useDeleteCompletedWorkMutation,
 } = apiSliceWithPlanner;

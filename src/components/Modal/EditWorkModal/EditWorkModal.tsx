@@ -11,22 +11,19 @@ import {
 } from '@mui/material';
 import { useContext, useEffect, useState } from 'react';
 import { red } from '@mui/material/colors';
-import { EditModalProps } from './EditModal.types';
+import { EditModalProps } from './EditWorkModal.types';
 import { getNumberValue } from '@/utils/mappers';
 import { ModalContext } from '@/App';
-import {
-  useEditProductMutation,
-  useDeleteProductMutation,
-  useGetProductsQuery,
-} from '@/features/products/productsSlice';
+import { useGetProductsQuery } from '@/features/products/productsSlice';
 import { IProduct } from '@/types';
+import { useEditCompletedWorkMutation, useDeleteCompletedWorkMutation } from '@/features/planner/plannerSlice';
 
 export function EditModal({ item }: EditModalProps) {
   const [currentProductName, setCurrentProductName] = useState<string>('');
   const [count, setCount] = useState(item?.count);
   const { handleModalClose } = useContext(ModalContext);
-  const [editProduct] = useEditProductMutation();
-  const [deleteProduct] = useDeleteProductMutation();
+  const [editCompletedWork] = useEditCompletedWorkMutation();
+  const [deleteCompletedWork] = useDeleteCompletedWorkMutation();
   const itemId = item?.id;
   const { data } = useGetProductsQuery(null);
 
@@ -36,7 +33,7 @@ export function EditModal({ item }: EditModalProps) {
   });
 
   useEffect(() => {
-    if (data.length > 0 && item?.product_name) {
+    if (data && data.length > 0 && item?.product_name) {
       const productExists = data.some((p: IProduct) => p.product_name === item.product_name);
       if (productExists) {
         setCurrentProductName(item.product_name);
@@ -52,13 +49,13 @@ export function EditModal({ item }: EditModalProps) {
       product_name: currentProductName,
       count: count,
     };
-    editProduct({ body, itemId }).then(() => {
+    editCompletedWork({ body, itemId }).then(() => {
       handleModalClose();
     });
   }
 
   function deleteItem() {
-    deleteProduct(itemId).then(() => {
+    deleteCompletedWork(itemId).then(() => {
       handleModalClose();
     });
   }

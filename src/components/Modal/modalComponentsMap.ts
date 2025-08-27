@@ -1,5 +1,5 @@
 import { AddWorkModalProps } from './AddWorkModal/AddWorkModal.types';
-import { EditModalProps } from './EditModal/EditModal.types';
+import { EditModalProps } from './EditWorkModal/EditWorkModal.types';
 import { AddWorkModal, EditModal } from './';
 
 interface ModalComponentPropsMap {

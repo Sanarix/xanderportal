@@ -5,7 +5,7 @@ import {
   useLazyGetLastWeekPlannerQuery,
   useGetTodayPlannerQuery,
   useLazyGetYesterdayPlannerQuery,
-} from '../../features/products/productsSlice';
+} from '@/features/planner/plannerSlice';
 import './AdminHomePage.css';
 import AdminsWorkList from '@/components/AdminsWorkList/AdminsWorkList';
 
