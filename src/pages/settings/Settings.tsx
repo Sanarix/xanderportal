@@ -78,7 +78,7 @@ export function Settings() {
               </TableHead>
               <TableBody>
                 {workers &&
-                  workers.map((worker: IWorker, i: number) => {
+                  workers.map((worker: IWorker) => {
                     return (
                       <TableRow key={worker.id}>
                         <TableCell align="center">
@@ -92,7 +92,6 @@ export function Settings() {
                             <EditIcon />
                           </IconButton>
                         </TableCell>
-                        {i + 1 !== workers.length && <Divider />}
                       </TableRow>
                     );
                   })}

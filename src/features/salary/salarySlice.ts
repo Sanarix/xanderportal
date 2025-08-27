@@ -1,3 +1,4 @@
+import { createSlice } from '@reduxjs/toolkit';
 import { apiSlice } from '@/app/api';
 
 export const apiSliceWithSalary = apiSlice.injectEndpoints({
@@ -27,5 +28,23 @@ export const apiSliceWithSalary = apiSlice.injectEndpoints({
     }),
   }),
 });
+
+const initialState = {
+  lastUpdate: null,
+};
+
+export const salarySlice = createSlice({
+  name: 'salary',
+  initialState,
+  reducers: {
+    lastUpdateChanged: (state, action) => {
+      const lastUpdate = action.payload;
+      state.lastUpdate = lastUpdate;
+    },
+  },
+});
+
+export default salarySlice.reducer;
+export const { lastUpdateChanged } = salarySlice.actions;
 
 export const { useCalculateSalaryMutation, useGetDebtQuery, useUpdateDebtsMutation } = apiSliceWithSalary;

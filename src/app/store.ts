@@ -1,17 +1,19 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
-import { apiSlice } from '../app/api';
-import authReducer from '../features/auth/authSlice';
+import { apiSlice } from '@/app/api';
+import authReducer from '@/features/auth/authSlice';
+import salaryReducer from '@/features/salary/salarySlice';
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['auth'],
+  whitelist: ['auth', 'salary'],
 };
 
 const rootReducer = combineReducers({
   auth: authReducer,
+  salary: salaryReducer,
   [apiSlice.reducerPath]: apiSlice.reducer,
 });
 
