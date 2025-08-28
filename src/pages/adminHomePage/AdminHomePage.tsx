@@ -65,6 +65,7 @@ export function AdminHomePage() {
     const newValue = event.target.value as number;
     setValue(newValue);
     //Для загрузки данных при первом входе
+    handleLoadData(newValue);
   };
 
   function CustomTabPanel(props: TabPanelProps) {
