@@ -14,13 +14,13 @@ export function Report() {
                 За последний месяц
               </Typography>
               <Typography gutterBottom variant="h5" component="div" align="center">
-                785 шт.
+                0 шт.
               </Typography>
               <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }} align="center">
                 За всё время
               </Typography>
               <Typography variant="h5" component="div" align="center">
-                2875 шт.
+                0 шт.
               </Typography>
             </CardContent>
           </Card>
@@ -35,13 +35,13 @@ export function Report() {
                 За последний месяц
               </Typography>
               <Typography gutterBottom variant="h5" component="div" align="center">
-                67875 руб.
+                0 руб.
               </Typography>
               <Typography gutterBottom sx={{ color: 'text.secondary', fontSize: 14 }} align="center">
                 За всё время
               </Typography>
               <Typography variant="h5" component="div" align="center">
-                420993 руб.
+                0 руб.
               </Typography>
             </CardContent>
           </Card>
