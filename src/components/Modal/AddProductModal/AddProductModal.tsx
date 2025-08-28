@@ -1,4 +1,4 @@
-import { Box, Typography, TextField, Button } from '@mui/material';
+import { Box, Typography, TextField, Button, Stack, Divider } from '@mui/material';
 import { useState } from 'react';
 import { useAddProductMutation } from '@/features/products/productsSlice';
 
@@ -41,18 +41,11 @@ export function AddProductModal({ onClose }: IAddProductModal) {
         alignContent: 'center',
         height: '100%',
       }}>
-      <Typography align="center" variant="h5">
-        Добавить продукт
+      <Typography align="center" variant="h5" mb={'1em'}>
+        Создание продукта
       </Typography>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-around',
-          alignContent: 'center',
-          height: '80%',
-        }}>
-        <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+      <Box>
+        <Stack spacing={2} sx={{ mb: 2 }}>
           <TextField
             label={'Название продукта'}
             value={productName}
@@ -74,15 +67,16 @@ export function AddProductModal({ onClose }: IAddProductModal) {
             value={productPrice}
             onChange={handleChangePrice}
             type="number"></TextField>
-        </Box>
-        <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
-          <Button variant="contained" color="success" sx={{ width: '40%' }} onClick={handleAddProduct}>
-            Добавить
+        </Stack>
+        <Stack spacing={2} direction="column">
+          <Button variant="contained" color="primary" onClick={handleAddProduct}>
+            Создать продукт
           </Button>
-          <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>
+          <Divider />
+          <Button variant="outlined" color="error" onClick={onClose}>
             Отменить
           </Button>
-        </Box>
+        </Stack>
       </Box>
     </Box>
   );

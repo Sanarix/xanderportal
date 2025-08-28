@@ -1,4 +1,4 @@
-import { Box, Typography, TextField, Button } from '@mui/material';
+import { Box, Typography, TextField, Button, Stack, Divider } from '@mui/material';
 import { useState } from 'react';
 import { useAddWorkerMutation } from '@/features/users/usersSlice';
 
@@ -42,20 +42,13 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
         alignContent: 'center',
         height: '100%',
       }}>
-      <Typography align="center" variant="h5">
-        Добавить рабочего
+      <Typography align="center" variant="h5" mb={'1em'}>
+        Создание аккаунта
       </Typography>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-around',
-          alignContent: 'center',
-          height: '80%',
-        }}>
-        <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+      <Box>
+        <Stack spacing={2} sx={{ mb: 2 }}>
           <TextField
-            label={'Имя рабочего (логин)'}
+            label={'Имя (логин)'}
             value={workerName}
             onChange={handleChangeName}
             autoComplete="off"></TextField>
@@ -71,19 +64,20 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
               },
             }}
             autoComplete="off"
-            label={'Пароль'}
+            label={'Пароль (не менее 5 символов)'}
             value={workerPass}
             onChange={handleChangePass}
             type="number"></TextField>
-        </Box>
-        <Box sx={{ display: 'flex', justifyContent: 'space-around' }}>
-          <Button variant="contained" color="success" sx={{ width: '40%' }} onClick={handleCreateWorker}>
-            Добавить
+        </Stack>
+        <Stack spacing={2} direction="column">
+          <Button variant="contained" color="primary" onClick={handleCreateWorker}>
+            Создать аккаунт
           </Button>
-          <Button variant="contained" color="primary" onClick={onClose} sx={{ width: '40%' }}>
-            Отменить
+          <Divider />
+          <Button variant="outlined" color="error" onClick={onClose}>
+            Отмена
           </Button>
-        </Box>
+        </Stack>
       </Box>
     </Box>
   );
