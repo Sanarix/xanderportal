@@ -6,6 +6,7 @@ import { LogIn, Main, Report, Payments, Settings, AdminHomePage, WorkerHomePage,
 import { Header, ModalComponent } from './components';
 import { useAppDispatch, useAppSelector } from './app/hooks';
 import { useCheckIsAdminQuery, userIsAdmin } from './features/auth/authSlice';
+import { AdminRoute } from 'components/AdminRoute';
 
 const ModalContext = createContext<ModalContextProps>({
   isOpenModal: false,
@@ -48,10 +49,38 @@ function App() {
           <Route element={isUser ? <Main /> : <LogIn />}>
             <Route path="/" element={isAdmin && user ? <AdminHomePage /> : <WorkerHomePage user={user} />} />
             {/* <Route path="work" element={<Work />} /> */}
-            <Route path="report" element={<Report />} />
-            <Route path="payments" element={<Payments />} />
-            <Route path="notifications" element={<Notifications />} />
-            <Route path="settings" element={<Settings />} />
+            <Route
+              path="report"
+              element={
+                <AdminRoute isAdmin={isAdmin}>
+                  <Report />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="payments"
+              element={
+                <AdminRoute isAdmin={isAdmin}>
+                  <Payments />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="notifications"
+              element={
+                <AdminRoute isAdmin={isAdmin}>
+                  <Notifications />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="settings"
+              element={
+                <AdminRoute isAdmin={isAdmin}>
+                  <Settings />
+                </AdminRoute>
+              }
+            />
           </Route>
         </Routes>
       </BrowserRouter>
