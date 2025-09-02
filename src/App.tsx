@@ -6,7 +6,7 @@ import { LogIn, Main, Report, Payments, Settings, AdminHomePage, WorkerHomePage,
 import { Header, ModalComponent } from './components';
 import { useAppDispatch, useAppSelector } from './app/hooks';
 import { useCheckIsAdminQuery, userIsAdmin } from './features/auth/authSlice';
-import { AdminRoute } from 'components/AdminRoute';
+import { AdminRoute } from '@/components/AdminRoute';
 
 const ModalContext = createContext<ModalContextProps>({
   isOpenModal: false,
@@ -41,9 +41,9 @@ function App() {
   }, [isAdminData]);
 
   return (
-    <ModalContext.Provider value={{ isOpenModal, handleModalOpen, handleModalClose, setModalBody }}>
-      {isOpenModal && <ModalComponent open={isOpenModal}>{modalBody}</ModalComponent>}
-      <BrowserRouter>
+    <BrowserRouter>
+      <ModalContext.Provider value={{ isOpenModal, handleModalOpen, handleModalClose, setModalBody }}>
+        {isOpenModal && <ModalComponent open={isOpenModal}>{modalBody}</ModalComponent>}
         <Header isUser={!!user.userName} user={user} />
         <Routes>
           <Route element={isUser ? <Main /> : <LogIn />}>
@@ -83,8 +83,8 @@ function App() {
             />
           </Route>
         </Routes>
-      </BrowserRouter>
-    </ModalContext.Provider>
+      </ModalContext.Provider>
+    </BrowserRouter>
   );
 }
 
