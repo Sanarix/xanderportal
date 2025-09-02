@@ -1,8 +1,9 @@
 import { Box, Typography, FormControlLabel, Checkbox, TextField, Button, Stack, FormHelperText } from '@mui/material';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import React, { useState, ChangeEvent, useEffect } from 'react';
-import { Loader } from 'components/Loader';
-import { IWorker } from 'types/user';
-import { useAppSelector } from 'app/hooks';
+import { Loader } from '@/components/Loader';
+import { IWorker } from '@/types/user';
+import { useAppSelector } from '@/app/hooks';
 
 interface PaymentsFormProps {
   data: IWorker[] | null;
@@ -30,6 +31,8 @@ export const PaymentsForm = React.memo(
 
     const [calculatedPayments, setCalculatedPayments] = useState(0);
     const lastUpdate = useAppSelector((state) => state.salary.lastUpdate);
+
+    const isMobile = useMediaQuery('(max-width: 600px)');
 
     const getPayments = () => {
       const workersToPay = workers.filter((worker) => worker.checked === true);
@@ -161,7 +164,7 @@ export const PaymentsForm = React.memo(
             Шаг 3 - Произвести оплату
           </Typography>
           <Button
-            sx={{ width: '50%', height: '4em', alignSelf: 'center' }}
+            sx={{ width: isMobile ? '70%' : '50%', height: '4em', alignSelf: 'center' }}
             variant="contained"
             color="success"
             disabled={calculatedPayments === 0}
