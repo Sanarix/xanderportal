@@ -11,6 +11,7 @@ import {
   TableCell,
   Table,
 } from '@mui/material';
+import { IProduct } from 'types/item';
 import {
   useGetAllProductionQuery,
   useGetMonthlyProductionQuery,
@@ -18,13 +19,21 @@ import {
   useGetAllRevenueQuery,
   useGetAllProductionByModelQuery,
 } from '@/features/report/reportSlice';
-import { IProduct } from 'types/item';
+import { Loader } from 'components/Loader';
 export function Report() {
-  const { data: allProducts } = useGetAllProductionQuery({ stat: 'production', period: 'all' });
-  const { data: monthlyProducts } = useGetMonthlyProductionQuery({ stat: 'production', period: 'month' });
-  const { data: allPayments } = useGetAllPaymentsQuery({ stat: 'payments' });
-  const { data: allRevenue } = useGetAllRevenueQuery({ stat: 'revenue' });
-  const { data: allProductsByModel } = useGetAllProductionByModelQuery({ stat: 'productionByModel' });
+  const { data: allProducts, isLoading: isLoadingAllProducts } = useGetAllProductionQuery({
+    stat: 'production',
+    period: 'all',
+  });
+  const { data: monthlyProducts, isLoading: isLoadingMonthlyProducts } = useGetMonthlyProductionQuery({
+    stat: 'production',
+    period: 'month',
+  });
+  const { data: allPayments, isLoading: isLoadingAllPayments } = useGetAllPaymentsQuery({ stat: 'payments' });
+  const { data: allRevenue, isLoading: isLoadingAllRevenue } = useGetAllRevenueQuery({ stat: 'revenue' });
+  const { data: allProductsByModel, isLoading: isLoadingAllProductsByModel } = useGetAllProductionByModelQuery({
+    stat: 'productionByModel',
+  });
   return (
     <Container sx={{ display: 'flex', justifyContent: 'center', pb: 2 }}>
       <Grid2 container spacing={2} padding={2}>
@@ -38,13 +47,15 @@ export function Report() {
                 За месяц
               </Typography>
               <Typography variant="body2" align="center" fontSize={22} fontWeight={'bold'}>
-                {monthlyProducts && <>{monthlyProducts['month_count']} шт.</>}
+                {isLoadingMonthlyProducts && <Loader />}
+                {monthlyProducts ? <>{monthlyProducts['month_count']} шт.</> : <>Нет информации</>}
               </Typography>
               <Typography sx={{ color: 'text.secondary', mb: 1.5 }} align="center">
                 За весь период
               </Typography>
               <Typography variant="body2" align="center" fontSize={22} fontWeight={'bold'}>
-                {allProducts && <>{allProducts['total_count']} шт.</>}
+                {isLoadingAllProducts && <Loader />}
+                {allProducts ? <>{allProducts['total_count']} шт.</> : <>Нет информации</>}
               </Typography>
             </CardContent>
           </Card>
@@ -57,7 +68,8 @@ export function Report() {
                 За весь период
               </Typography>
               <Typography variant="body2" align="center" fontSize={22} fontWeight={'bold'}>
-                {allPayments && <>{allPayments['total_salary']} руб.</>}
+                {isLoadingAllPayments && <Loader />}
+                {allPayments ? <>{allPayments['total_salary']} руб.</> : <>Нет информации</>}
               </Typography>
             </CardContent>
           </Card>
@@ -70,7 +82,8 @@ export function Report() {
                 За весь период
               </Typography>
               <Typography variant="body2" align="center" fontSize={22} fontWeight={'bold'}>
-                {allRevenue && <>{allRevenue['total_revenue']} руб.</>}
+                {isLoadingAllRevenue && <Loader />}
+                {allRevenue ? <>{allRevenue['total_revenue']} руб.</> : <>Нет информации</>}
               </Typography>
             </CardContent>
           </Card>

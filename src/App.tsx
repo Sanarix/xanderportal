@@ -40,6 +40,14 @@ function App() {
     dispatch(userIsAdmin(!!isAdminData?.isAdmin));
   }, [isAdminData]);
 
+  useEffect(() => {
+    console.log('isAdmin ' + isAdmin);
+  }, [isAdmin]);
+
+  useEffect(() => {
+    console.log('isUser ' + isUser);
+  }, [isUser]);
+
   return (
     <BrowserRouter>
       <ModalContext.Provider value={{ isOpenModal, handleModalOpen, handleModalClose, setModalBody }}>
