@@ -11,7 +11,7 @@ import { styled } from '@mui/material/styles';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAppDispatch } from '../../app/hooks';
-import { useLoginMutation, userLogged } from '../../features/auth/authSlice';
+import { useLazyCheckIsAdminQuery, useLoginMutation, userIsAdmin, userLogged } from '../../features/auth/authSlice';
 
 const Card = styled(MuiCard)(({ theme }) => ({
   display: 'flex',
@@ -61,6 +61,7 @@ export function LogIn() {
   const [userName, setUserName] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
+  const [checkIsAdminTrigger] = useLazyCheckIsAdminQuery();
 
   //TODO Продумать логику просмотра данных
   // в локальном хранилище перед отправкой запроса
@@ -88,6 +89,13 @@ export function LogIn() {
         userName: result.user.userName,
         password: result.user.password,
       };
+
+      await checkIsAdminTrigger({
+        userName: currentUser.userName,
+        password: currentUser.password,
+      }).then((result) => {
+        dispatch(userIsAdmin(Boolean(result.data.isAdmin)));
+      });
 
       dispatch(userLogged(currentUser));
       localStorage.setItem('currentUser', JSON.stringify(currentUser));

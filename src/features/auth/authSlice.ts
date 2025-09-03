@@ -55,4 +55,4 @@ export default authSlice.reducer;
 
 export const { userLogged, userLoggedOut, userIsAdmin } = authSlice.actions;
 
-export const { useCheckIsAdminQuery, useLoginMutation } = apiSliceWithAuth;
+export const { useLazyCheckIsAdminQuery, useLoginMutation } = apiSliceWithAuth;

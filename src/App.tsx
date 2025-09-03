@@ -1,11 +1,10 @@
 import './App.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useState, createContext, useEffect } from 'react';
+import { useState, createContext } from 'react';
 import { ModalContextProps } from './types';
 import { LogIn, Main, Report, Payments, Settings, AdminHomePage, WorkerHomePage, Notifications } from './pages';
 import { Header, ModalComponent } from './components';
-import { useAppDispatch, useAppSelector } from './app/hooks';
-import { useCheckIsAdminQuery, userIsAdmin } from './features/auth/authSlice';
+import { useAppSelector } from './app/hooks';
 import { AdminRoute } from '@/components/AdminRoute';
 
 const ModalContext = createContext<ModalContextProps>({
@@ -22,12 +21,10 @@ const ModalContext = createContext<ModalContextProps>({
 });
 
 function App() {
-  const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth);
   const isAdmin = useAppSelector((state) => state.auth.isAdmin);
   const isUser = !!user.userName;
   const [modalBody, setModalBody] = useState(<></>);
-  const { data: isAdminData } = useCheckIsAdminQuery({ userName: user.userName, password: user.password });
 
   const [isOpenModal, setOpenModal] = useState(false);
   const handleModalOpen = () => setOpenModal(true);
@@ -35,18 +32,6 @@ function App() {
     setOpenModal(false);
     setModalBody(<></>);
   };
-
-  useEffect(() => {
-    dispatch(userIsAdmin(!!isAdminData?.isAdmin));
-  }, [isAdminData]);
-
-  useEffect(() => {
-    console.log('isAdmin ' + isAdmin);
-  }, [isAdmin]);
-
-  useEffect(() => {
-    console.log('isUser ' + isUser);
-  }, [isUser]);
 
   return (
     <BrowserRouter>
