@@ -89,7 +89,7 @@ export function Report() {
           </Card>
         </Grid2>
         <Grid2 size={{ xs: 12, md: 7 }}>
-          <Card>
+          <Card sx={{ height: '100%' }}>
             <CardContent>
               <Typography gutterBottom variant="h6" align="center">
                 Количество произведённых изделий по моделям
