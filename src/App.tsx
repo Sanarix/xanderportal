@@ -1,10 +1,11 @@
 import './App.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useState, createContext } from 'react';
 import { ModalContextProps } from './types';
 import { LogIn, Main, Report, Payments, Settings, AdminHomePage, WorkerHomePage, Notifications } from './pages';
 import { Header, ModalComponent } from './components';
 import { useAppSelector } from './app/hooks';
+import { WorkerSettings } from '@/pages/settings/workerSettings';
 import { AdminRoute } from '@/components/AdminRoute';
 
 const ModalContext = createContext<ModalContextProps>({
@@ -69,12 +70,13 @@ function App() {
             <Route
               path="settings"
               element={
-                <AdminRoute isAdmin={isAdmin}>
+                <AdminRoute isAdmin={isAdmin} forWorker={<WorkerSettings />}>
                   <Settings />
                 </AdminRoute>
               }
             />
           </Route>
+          <Route path="*" element={<Navigate to="/" replace />}></Route>
         </Routes>
       </ModalContext.Provider>
     </BrowserRouter>
