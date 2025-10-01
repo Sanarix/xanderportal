@@ -33,8 +33,21 @@ export const apiSliceWithWorkersList = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Workers'],
     }),
+    changePassword: builder.mutation({
+      query: (body) => ({
+        url: '/users/changePassword',
+        method: 'PUT',
+        body,
+      }),
+      invalidatesTags: ['Workers'],
+    }),
   }),
 });
 
-export const { useGetWorkersListQuery, useAddWorkerMutation, useEditWorkerMutation, useDeleteWorkerMutation } =
-  apiSliceWithWorkersList;
+export const {
+  useGetWorkersListQuery,
+  useAddWorkerMutation,
+  useEditWorkerMutation,
+  useDeleteWorkerMutation,
+  useChangePasswordMutation,
+} = apiSliceWithWorkersList;
