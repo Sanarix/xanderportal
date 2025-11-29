@@ -10,6 +10,7 @@ import MuiCard from '@mui/material/Card';
 import { styled } from '@mui/material/styles';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
+import { Alert } from '@mui/material';
 import { useAppDispatch } from '../../app/hooks';
 import { useLazyCheckIsAdminQuery, useLoginMutation, userIsAdmin, userLogged } from '../../features/auth/authSlice';
 
@@ -57,6 +58,8 @@ export function LogIn() {
   const [loginErrorMessage, setLoginErrorMessage] = useState('');
   const [passwordError, setPasswordError] = useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = useState('');
+  const [authError, setAuthError] = useState(false);
+  const [authErrorMessage, setAuthErrorMessage] = useState('');
   const [login] = useLoginMutation();
   const [userName, setUserName] = useState('');
   const [password, setPassword] = useState('');
@@ -81,6 +84,8 @@ export function LogIn() {
       const result = await login(body).unwrap();
 
       if (!result.isAuth) {
+        setAuthError(true);
+        setAuthErrorMessage(result.errorMessage);
         return;
       }
 
@@ -172,6 +177,10 @@ export function LogIn() {
                 color={loginError ? 'error' : 'primary'}
                 value={userName}
                 onChange={(e) => setUserName(e.currentTarget.value)}
+                onFocus={() => {
+                  setAuthError(false);
+                  setAuthErrorMessage('');
+                }}
               />
             </FormControl>
             <FormControl>
@@ -190,12 +199,17 @@ export function LogIn() {
                 color={passwordError ? 'error' : 'primary'}
                 value={password}
                 onChange={(e) => setPassword(e.currentTarget.value)}
+                onFocus={() => {
+                  setAuthError(false);
+                  setAuthErrorMessage('');
+                }}
               />
             </FormControl>
             <Button type="submit" fullWidth variant="contained" onClick={validateInputs}>
               Войти
             </Button>
           </Box>
+          {authError && <Alert severity="error">{authErrorMessage}</Alert>}
         </Card>
       </LogInContainer>
     </>
