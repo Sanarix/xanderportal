@@ -2,7 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const resolve = require('resolve');
 const { DefinePlugin } = require('webpack');
-// const CopyPlugin = require('copy-webpack-plugin');
+const CopyPlugin = require('copy-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const ForkTsCheckerWebpackPlugin = require('fork-ts-checker-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
@@ -169,7 +169,7 @@ module.exports = {
     }),
     new HtmlWebpackPlugin({
       inject: false,
-      template: `${src}/index.html`,
+      template: `./public/index.html`,
       ...(isProduction
         ? {
             minify: {
@@ -232,19 +232,9 @@ module.exports = {
       plainSprite: true,
     }),
     // use it if you need to handle files without webpack
-    // new CopyPlugin({
-    //   patterns: [
-    //     {
-    //       from: 'src/assets/**/*',
-    //       to({ context, absoluteFilename }) {
-    //         const folderName = absoluteFilename
-    //           .substring(absoluteFilename.indexOf('src/'), absoluteFilename.lastIndexOf('/'))
-    //           .replace('src/', '');
-    //         return `${folderName}/[name][ext]`;
-    //       },
-    //     },
-    //   ],
-    //   options: { concurrency: 1000 },
-    // }),
+    new CopyPlugin({
+      patterns: [{ from: 'public/favicon.svg', to: 'favicon.svg' }],
+      options: { concurrency: 1000 },
+    }),
   ],
 };
