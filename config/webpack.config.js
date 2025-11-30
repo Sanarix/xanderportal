@@ -233,7 +233,7 @@ module.exports = {
     }),
     // use it if you need to handle files without webpack
     new CopyPlugin({
-      patterns: [{ from: 'public/favicon.svg', to: 'favicon.svg' }],
+      patterns: [{ from: 'public', to: '', globOptions: { ignore: ['**/index.html'] } }],
       options: { concurrency: 1000 },
     }),
   ],
