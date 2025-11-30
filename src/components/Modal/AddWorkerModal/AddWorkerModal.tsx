@@ -9,6 +9,10 @@ interface IAddWorkerModal {
 export function AddWorkerModal({ onClose }: IAddWorkerModal) {
   const [workerName, setWorkerName] = useState('');
   const [workerPass, setWorkerPass] = useState<string>('');
+  const [loginError, setLoginError] = useState(false);
+  const [loginErrorMessage, setLoginErrorMessage] = useState('');
+  const [passwordError, setPasswordError] = useState(false);
+  const [passwordErrorMessage, setPasswordErrorMessage] = useState('');
   const [addWorker] = useAddWorkerMutation();
   const handleChangeName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setWorkerName(e.target.value);
@@ -17,18 +21,26 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
     setWorkerPass(e.target.value);
   };
   const handleCreateWorker = async () => {
-    //Проверка на пустые строки
     if (!workerName || !workerPass) {
       return;
     }
-    //Проверка на соответствие требованиям пароля
+
+    if (workerName.length < 2) {
+      setLoginError(true);
+      setLoginErrorMessage('Имя не может быть меньше двух символов');
+      return;
+    }
+
     if (workerPass.length < 5) {
+      setPasswordError(true);
+      setPasswordErrorMessage('Пароль не может быть меньше 5 символов');
       return;
     }
     const newWorker = {
       userName: workerName,
       password: workerPass,
     };
+
     await addWorker(newWorker).then(() => {
       onClose();
     });
@@ -51,12 +63,14 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
             label={'Имя (логин)'}
             value={workerName}
             onChange={handleChangeName}
-            autoComplete="off"></TextField>
+            autoComplete="off"
+            error={loginError}
+            helperText={loginErrorMessage}></TextField>
           <TextField
             sx={{
               '& input[type=number]': {
-                MozAppearance: 'textfield', // Firefox
-                WebkitAppearance: 'none', // Chrome, Safari, Edge
+                MozAppearance: 'textfield',
+                WebkitAppearance: 'none',
                 appearance: 'none',
                 '&::-webkit-inner-spin-button, &::-webkit-outer-spin-button': {
                   display: 'none',
@@ -67,7 +81,9 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
             label={'Пароль (не менее 5 символов)'}
             value={workerPass}
             onChange={handleChangePass}
-            type="number"></TextField>
+            type="number"
+            error={passwordError}
+            helperText={passwordErrorMessage}></TextField>
         </Stack>
         <Stack spacing={2} direction="column">
           <Button variant="contained" color="primary" onClick={handleCreateWorker}>

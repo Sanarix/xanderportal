@@ -15,6 +15,8 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
     productName: false,
     price: false,
   });
+  const [productError, setProductError] = useState(false);
+  const [productErrorMessage, setProductErrorMessage] = useState('');
 
   const handleChangeProductName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setProductName(e.target.value);
@@ -41,6 +43,14 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
     };
 
     if (changedFields.productName) {
+      if (productName.length < 2) {
+        setProductError(true);
+        setProductErrorMessage('Название продукта не может быть меньше двух символов');
+        return;
+      } else {
+        setProductError(false);
+        setProductErrorMessage('');
+      }
       editedProduct.productName = productName;
     }
 
@@ -78,7 +88,12 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
       </Typography>
       <Box>
         <Stack spacing={2} sx={{ mb: 2 }}>
-          <TextField label={'Имя продукта'} value={productName} onChange={handleChangeProductName}></TextField>
+          <TextField
+            label={'Имя продукта'}
+            value={productName}
+            onChange={handleChangeProductName}
+            error={productError}
+            helperText={productErrorMessage}></TextField>
           <TextField
             label={'Цена за единицу'}
             value={productPrice}

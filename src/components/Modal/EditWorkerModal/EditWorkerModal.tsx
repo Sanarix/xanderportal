@@ -12,6 +12,10 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
   const [workerName, setWorkerName] = useState(worker.userName);
   const [workerPass, setWorkerPass] = useState(worker.password);
   const [changedFields, setChangedFields] = useState<{ name: boolean; pass: boolean }>({ name: false, pass: false });
+  const [loginError, setLoginError] = useState(false);
+  const [loginErrorMessage, setLoginErrorMessage] = useState('');
+  const [passwordError, setPasswordError] = useState(false);
+  const [passwordErrorMessage, setPasswordErrorMessage] = useState('');
   const [editWorker] = useEditWorkerMutation();
   const [deleteWorker] = useDeleteWorkerMutation();
   const handleChangeWorkerName = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -36,10 +40,26 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
     };
 
     if (changedFields.name) {
+      if (workerName.length < 2) {
+        setLoginError(true);
+        setLoginErrorMessage('Имя не может быть меньше двух символов');
+        return;
+      } else {
+        setLoginError(false);
+        setLoginErrorMessage('');
+      }
       editedWorker.userName = workerName;
     }
 
     if (changedFields.pass) {
+      if (workerPass.length < 5) {
+        setPasswordError(true);
+        setPasswordErrorMessage('Пароль не должен быть меньше 5 символов');
+        return;
+      } else {
+        setPasswordError(false);
+        setPasswordErrorMessage('');
+      }
       editedWorker.password = workerPass;
     }
 
@@ -75,6 +95,8 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
         <Stack spacing={2} sx={{ mb: 2 }}>
           <TextField
             label={'Имя (логин)'}
+            error={loginError}
+            helperText={loginErrorMessage}
             autoComplete="off"
             value={workerName}
             onChange={handleChangeWorkerName}></TextField>
@@ -89,6 +111,8 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
                 },
               },
             }}
+            error={passwordError}
+            helperText={passwordErrorMessage}
             autoComplete="off"
             label={'Пароль'}
             type="number"
