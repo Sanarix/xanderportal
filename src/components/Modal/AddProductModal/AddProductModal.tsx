@@ -8,8 +8,10 @@ interface IAddProductModal {
 
 export function AddProductModal({ onClose }: IAddProductModal) {
   const [productName, setProductName] = useState('');
-  const [productPrice, setProductPrice] = useState<string>('');
+  const [productPrice, setProductPrice] = useState('');
   const [addProduct] = useAddProductMutation();
+  const [productError, setProductError] = useState(false);
+  const [productErrorMessage, setProductErrorMessage] = useState('');
 
   const handleChangeName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setProductName(e.target.value);
@@ -23,6 +25,16 @@ export function AddProductModal({ onClose }: IAddProductModal) {
     if (!productName || !productPrice) {
       return;
     }
+
+    if (productName.length < 2) {
+      setProductError(true);
+      setProductErrorMessage('Название продукта не может быть меньше 2 символов');
+      return;
+    } else {
+      setProductError(false);
+      setProductErrorMessage('');
+    }
+
     const product = {
       productName,
       productPrice,
@@ -48,6 +60,8 @@ export function AddProductModal({ onClose }: IAddProductModal) {
         <Stack spacing={2} sx={{ mb: 2 }}>
           <TextField
             label={'Название продукта'}
+            error={productError}
+            helperText={productErrorMessage}
             value={productName}
             onChange={handleChangeName}
             autoComplete="off"></TextField>
