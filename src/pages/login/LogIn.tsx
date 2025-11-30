@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { Alert } from '@mui/material';
 import { useAppDispatch } from '../../app/hooks';
 import { useLazyCheckIsAdminQuery, useLoginMutation, userIsAdmin, userLogged } from '../../features/auth/authSlice';
+import { Loader } from 'components/Loader';
 
 const Card = styled(MuiCard)(({ theme }) => ({
   display: 'flex',
@@ -60,7 +61,7 @@ export function LogIn() {
   const [passwordErrorMessage, setPasswordErrorMessage] = useState('');
   const [authError, setAuthError] = useState(false);
   const [authErrorMessage, setAuthErrorMessage] = useState('');
-  const [login] = useLoginMutation();
+  const [login, { isLoading }] = useLoginMutation();
   const [userName, setUserName] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
@@ -205,7 +206,7 @@ export function LogIn() {
                 }}
               />
             </FormControl>
-            <Button type="submit" fullWidth variant="contained" onClick={validateInputs}>
+            <Button type="submit" fullWidth variant="contained" onClick={validateInputs} disabled={isLoading}>
               Войти
             </Button>
           </Box>
