@@ -1,7 +1,7 @@
 import { Button, ButtonProps, Card, CardProps, Paper, Typography, styled } from '@mui/material';
 import { teal } from '@mui/material/colors';
 import { PaymentsForm } from './components';
-import { useAppDispatch } from 'app/hooks';
+import { useAppDispatch } from '@/app/hooks';
 import { useCalculateSalaryMutation, useUpdateDebtsMutation, lastUpdateChanged } from '@/features/salary/salarySlice';
 import { useGetWorkersListQuery } from '@/features/users/usersSlice';
 

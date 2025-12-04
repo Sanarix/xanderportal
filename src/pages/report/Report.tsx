@@ -11,8 +11,8 @@ import {
   TableCell,
   Table,
 } from '@mui/material';
-import { IProduct } from 'types/item';
-import { Loader } from 'components/Loader';
+import { IProduct } from '@/types/item';
+import { Loader } from '@/components/Loader';
 import {
   useGetAllProductionQuery,
   useGetMonthlyProductionQuery,

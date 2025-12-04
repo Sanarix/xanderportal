@@ -10,6 +10,10 @@ jest.mock('@/features/salary/salarySlice', () => ({
 import { useGetDebtQuery } from '@/features/salary/salarySlice';
 
 describe('-> Тест компонента DebtInfo', () => {
+  beforeEach(() => {
+    fetchMock.resetMocks();
+  });
+
   test('Проверка на отображение компонента', () => {
     render(
       <Provider store={store}>
