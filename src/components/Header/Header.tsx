@@ -1,12 +1,13 @@
 import { Divider, Grid2, styled } from '@mui/material';
 import AppBar from '@mui/material/AppBar';
+import React from 'react';
 import { useAppSelector } from '../../app/hooks';
 import { DebtInfo } from '../DebtInfo/DebtInfo';
 import { UserInfo } from '../UserInfo/UserInfo';
 import { HeaderProps } from './Header.types';
 import { Menu } from './Menu';
 
-export function Header({ isUser, user }: HeaderProps) {
+const Header = React.memo(({ isUser, user }: HeaderProps) => {
   const isAdmin = useAppSelector((state) => state.auth.isAdmin);
   const LeftColumn = styled(Grid2)({
     justifyContent: 'center',
@@ -41,4 +42,6 @@ export function Header({ isUser, user }: HeaderProps) {
   ) : (
     <></>
   );
-}
+});
+Header.displayName = 'Header';
+export { Header };
