@@ -5,7 +5,7 @@ import { userIsAdmin, userLoggedOut } from '../../features/auth/authSlice';
 import { useAppDispatch } from '../../app/hooks';
 import { UserInfoProps } from './UserInfo.types';
 
-export function UserInfo({ userName }: UserInfoProps) {
+const UserInfo = React.memo(({ userName }: UserInfoProps) => {
   const dispatch = useAppDispatch();
   function disconnect() {
     dispatch(userLoggedOut());
@@ -32,4 +32,8 @@ export function UserInfo({ userName }: UserInfoProps) {
       <LogoutIcon sx={{ cursor: 'pointer' }} onClick={disconnect} />
     </Grid2>
   );
-}
+})
+
+UserInfo.displayName = 'UserInfo';
+
+export { UserInfo };
