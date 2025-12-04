@@ -1,6 +1,7 @@
 import LogoutIcon from '@mui/icons-material/Logout';
 import { Typography, Grid2 } from '@mui/material';
 import PersonIcon from '@mui/icons-material/Person';
+import React from 'react';
 import { userIsAdmin, userLoggedOut } from '../../features/auth/authSlice';
 import { useAppDispatch } from '../../app/hooks';
 import { UserInfoProps } from './UserInfo.types';
@@ -32,7 +33,7 @@ const UserInfo = React.memo(({ userName }: UserInfoProps) => {
       <LogoutIcon sx={{ cursor: 'pointer' }} onClick={disconnect} />
     </Grid2>
   );
-})
+});
 
 UserInfo.displayName = 'UserInfo';
 
