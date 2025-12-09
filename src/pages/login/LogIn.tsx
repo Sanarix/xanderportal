@@ -169,6 +169,7 @@ export function LogIn() {
                 id="login"
                 type="login"
                 name="login"
+                data-testid="login"
                 placeholder="Имя пользователя"
                 autoComplete="login"
                 autoFocus
@@ -190,6 +191,7 @@ export function LogIn() {
                 error={passwordError}
                 helperText={passwordErrorMessage}
                 name="password"
+                data-testid="password"
                 placeholder="••••••"
                 type="password"
                 id="password"
