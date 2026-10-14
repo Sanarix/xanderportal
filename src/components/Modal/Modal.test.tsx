@@ -7,7 +7,6 @@ const mockModalContext = {
   isOpenModal: true,
   handleModalClose: jest.fn(),
   handleModalOpen: jest.fn(),
-  setModalBody: jest.fn(),
 };
 
 jest.mock('@mui/material', () => {

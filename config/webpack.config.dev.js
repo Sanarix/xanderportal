@@ -10,13 +10,13 @@ const devWebpackConfig = merge(BaseConfig, {
   // DEV config
   mode: 'development',
   devtool: 'cheap-module-source-map',
-  bail: true,
+  bail: false,
   output: {
     pathinfo: true,
   },
   devServer: {
     open: false,
-    hot: false,
+    hot: true,
     compress: true,
     static: {
       directory: dist,

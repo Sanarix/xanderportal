@@ -1,10 +1,16 @@
-import { JSX } from 'react';
+import { IProduct } from '../item';
+import { IUser, IWorker } from '../user';
+
+export type ModalState =
+  | { type: 'addWork'; user: IUser }
+  | { type: 'editWork'; item: IProduct | undefined }
+  | { type: 'addProduct' }
+  | { type: 'editProduct'; product: IProduct }
+  | { type: 'addWorker' }
+  | { type: 'editWorker'; worker: IWorker };
 
 export interface ModalContextProps {
-  // setModalBody?: React.Dispatch<React.SetStateAction<JSX.Element>>;
-  // setModalActive?: React.Dispatch<React.SetStateAction<boolean>>;
-  handleModalOpen: () => void;
+  handleModalOpen: (modal: ModalState) => void;
   handleModalClose: () => void;
   isOpenModal: boolean;
-  setModalBody: React.Dispatch<React.SetStateAction<JSX.Element>>;
 }

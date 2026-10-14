@@ -5,26 +5,26 @@ import { useAppDispatch } from '@/app/hooks';
 import { useCalculateSalaryMutation, useUpdateDebtsMutation, lastUpdateChanged } from '@/features/salary/salarySlice';
 import { useGetWorkersListQuery } from '@/features/users/usersSlice';
 
+const CalculateButton = styled(Button)<ButtonProps>(({ disabled }) => ({
+  color: 'black',
+  border: disabled ? '2px solid grey' : `2px solid ${teal[500]}`,
+  width: '30%',
+  alignSelf: 'center',
+}));
+
+const FormCard = styled(Card)<CardProps>(() => ({
+  display: 'flex',
+  flexDirection: 'column',
+  marginTop: '2em',
+  marginBottom: '2em',
+  padding: '2em',
+}));
+
 export function Payments() {
   const { data, isLoading } = useGetWorkersListQuery(null);
   const [calculateSalary, { isLoading: isLoadingCalculateSalary }] = useCalculateSalaryMutation();
   const [updateDebts, { isLoading: isLoadingUpdateDebts }] = useUpdateDebtsMutation();
   const dispatch = useAppDispatch();
-
-  const CalculateButton = styled(Button)<ButtonProps>(({ disabled }) => ({
-    color: 'black',
-    border: disabled ? '2px solid grey' : `2px solid ${teal[500]}`,
-    width: '30%',
-    alignSelf: 'center',
-  }));
-
-  const FormCard = styled(Card)<CardProps>(() => ({
-    display: 'flex',
-    flexDirection: 'column',
-    marginTop: '2em',
-    marginBottom: '2em',
-    padding: '2em',
-  }));
 
   const handleCalculateSalary = async () => {
     const nowIso = new Date();
@@ -46,7 +46,7 @@ export function Payments() {
         Страница оплаты
       </Typography>
       <PaymentsForm
-        data={data}
+        data={data ?? null}
         calculateSalary={handleCalculateSalary}
         isLoading={isLoading}
         isLoadingCalculateSalary={isLoadingCalculateSalary}

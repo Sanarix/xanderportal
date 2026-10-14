@@ -1,11 +1,30 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { apiSlice } from '../../app/api';
 import type { IUser } from '../../types';
+
+export interface LoginRequest {
+  userName: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  isAuth: boolean;
+  errorMessage?: string;
+  user?: {
+    id: number;
+    userName: string;
+    isAdmin?: boolean;
+  };
+}
+
+export interface CheckIsAdminResponse {
+  isAdmin: boolean;
+}
 
 export const apiSliceWithAuth = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
-    login: builder.mutation({
+    login: builder.mutation<LoginResponse, LoginRequest>({
       query: (body) => ({
         url: '/auth',
         method: 'POST',
@@ -13,8 +32,7 @@ export const apiSliceWithAuth = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Auth'],
     }),
-    //TODO типизировать builder.query<Возвращаемое значение, аргумент>
-    checkIsAdmin: builder.query({
+    checkIsAdmin: builder.query<CheckIsAdminResponse, LoginRequest>({
       query: (body) => ({
         url: '/checkIsAdmin',
         method: 'POST',
@@ -28,7 +46,6 @@ export const apiSliceWithAuth = apiSlice.injectEndpoints({
 const initialState: IUser = {
   userId: null,
   userName: '',
-  password: '',
   isAdmin: false,
 };
 
@@ -36,16 +53,12 @@ export const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    userLogged: (state, action) => {
-      const { userId, userName, password } = action.payload;
-      state.userId = userId;
-      state.userName = userName;
-      state.password = password;
+    userLogged: (state, action: PayloadAction<{ userId: number; userName: string }>) => {
+      state.userId = action.payload.userId;
+      state.userName = action.payload.userName;
     },
-    userLoggedOut: (state) => {
-      state.userName = '';
-    },
-    userIsAdmin: (state, action) => {
+    userLoggedOut: () => initialState,
+    userIsAdmin: (state, action: PayloadAction<boolean>) => {
       state.isAdmin = action.payload;
     },
   },

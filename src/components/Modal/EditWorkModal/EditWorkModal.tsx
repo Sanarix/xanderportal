@@ -1,4 +1,5 @@
 import {
+  Alert,
   Typography,
   Box,
   FormControl,
@@ -7,30 +8,26 @@ import {
   Select,
   SelectChangeEvent,
   MenuItem,
-  styled,
+  Stack,
 } from '@mui/material';
 import { useContext, useEffect, useState } from 'react';
-import { red } from '@mui/material/colors';
 import { EditModalProps } from './EditWorkModal.types';
 import { getNumberValue } from '@/utils/mappers';
 import { ModalContext } from '@/App';
 import { useGetProductsQuery } from '@/features/products/productsSlice';
 import { IProduct } from '@/types';
 import { useEditCompletedWorkMutation, useDeleteCompletedWorkMutation } from '@/features/planner/plannerSlice';
+import { getApiErrorMessage } from '@/utils/apiError';
 
 export function EditModal({ item }: EditModalProps) {
   const [currentProductName, setCurrentProductName] = useState<string>('');
   const [count, setCount] = useState(item?.count);
+  const [submitError, setSubmitError] = useState('');
   const { handleModalClose } = useContext(ModalContext);
   const [editCompletedWork] = useEditCompletedWorkMutation();
   const [deleteCompletedWork] = useDeleteCompletedWorkMutation();
   const itemId = item?.id;
   const { data } = useGetProductsQuery(null);
-
-  const DeleteButton = styled(Button)({
-    backgroundColor: red[500],
-    color: '#000',
-  });
 
   useEffect(() => {
     if (data && data.length > 0 && item?.product_name) {
@@ -49,15 +46,25 @@ export function EditModal({ item }: EditModalProps) {
       product_name: currentProductName,
       count: count,
     };
-    editCompletedWork({ body, itemId }).then(() => {
-      handleModalClose();
-    });
+    editCompletedWork({ body, itemId })
+      .unwrap()
+      .then(() => {
+        handleModalClose();
+      })
+      .catch((error: unknown) => {
+        setSubmitError(getApiErrorMessage(error));
+      });
   }
 
   function deleteItem() {
-    deleteCompletedWork(itemId).then(() => {
-      handleModalClose();
-    });
+    deleteCompletedWork(itemId)
+      .unwrap()
+      .then(() => {
+        handleModalClose();
+      })
+      .catch((error: unknown) => {
+        setSubmitError(getApiErrorMessage(error));
+      });
   }
 
   const handleProductChange = (event: SelectChangeEvent) => {
@@ -72,9 +79,9 @@ export function EditModal({ item }: EditModalProps) {
       <Typography align="center" variant="h5">
         Редактировать элемент
       </Typography>
-      <Box className="addWorkModal-form-container" mt={'1em'}>
-        <form className="addWorkModal-form" onSubmit={handleSubmit}>
-          <FormControl>
+      <Box mt="1em">
+        <Stack component="form" spacing={2} onSubmit={handleSubmit}>
+          <FormControl fullWidth>
             <Select value={currentProductName} onChange={handleProductChange} name="productName">
               {data &&
                 data.map((i: IProduct) => {
@@ -86,20 +93,23 @@ export function EditModal({ item }: EditModalProps) {
                 })}
             </Select>
           </FormControl>
-          <FormControl>
-            <TextField
-              required
-              name="quantity"
-              variant="outlined"
-              placeholder="Количество"
-              value={count}
-              onChange={handleCountChange}></TextField>
-          </FormControl>
+          <TextField
+            required
+            fullWidth
+            name="quantity"
+            variant="outlined"
+            placeholder="Количество"
+            value={count}
+            onChange={handleCountChange}
+          />
+          {submitError && <Alert severity="error">{submitError}</Alert>}
           <Button sx={{ height: '3em' }} variant="contained" type="submit">
             Редактировать
           </Button>
-          <DeleteButton onClick={deleteItem}>Удалить</DeleteButton>
-        </form>
+          <Button sx={{ height: '3em' }} variant="contained" color="error" type="button" onClick={deleteItem}>
+            Удалить
+          </Button>
+        </Stack>
       </Box>
     </>
   );

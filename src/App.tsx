@@ -1,83 +1,122 @@
 import './App.css';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { useState, createContext } from 'react';
-import { ModalContextProps } from './types';
-import { LogIn, Main, Report, Payments, Settings, AdminHomePage, WorkerHomePage, Notifications } from './pages';
+import { useEffect, useState, createContext, lazy, Suspense } from 'react';
+import { ModalContextProps, ModalState } from './types';
+import { LogIn } from './pages/login';
+import { Main } from './pages/main';
+import { AdminHomePage } from './pages/adminHomePage';
+import { WorkerHomePage } from './pages/workerHomePage';
 import { Header, ModalComponent } from './components';
-import { useAppSelector } from './app/hooks';
-import { WorkerSettings } from '@/pages/settings/workerSettings';
+import { ModalBody } from './components/Modal/ModalBody';
+import { useAppDispatch, useAppSelector } from './app/hooks';
+import { userIsAdmin, userLogged, userLoggedOut } from './features/auth/authSlice';
+import { SERVER_URL } from '@/constants';
 import { AdminRoute } from '@/components/AdminRoute';
+import { Loader } from '@/components/Loader';
+
+const Report = lazy(() => import('./pages/report/Report').then((module) => ({ default: module.Report })));
+const Payments = lazy(() => import('./pages/payments/Payments').then((module) => ({ default: module.Payments })));
+const Notifications = lazy(() =>
+  import('./pages/notifications/Notifications').then((module) => ({ default: module.Notifications }))
+);
+const Settings = lazy(() => import('./pages/settings/Settings').then((module) => ({ default: module.Settings })));
+const WorkerSettings = lazy(() =>
+  import('./pages/settings/workerSettings/WorkerSettings').then((module) => ({ default: module.WorkerSettings }))
+);
 
 const ModalContext = createContext<ModalContextProps>({
   isOpenModal: false,
-  handleModalOpen: function (): void {
+  handleModalOpen: () => {
     throw new Error('Function not implemented.');
   },
-  handleModalClose: function (): void {
-    throw new Error('Function not implemented.');
-  },
-  setModalBody: function (): void {
+  handleModalClose: () => {
     throw new Error('Function not implemented.');
   },
 });
 
 function App() {
+  const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth);
   const isAdmin = useAppSelector((state) => state.auth.isAdmin);
   const isUser = !!user.userName;
-  const [modalBody, setModalBody] = useState(<></>);
 
-  const [isOpenModal, setOpenModal] = useState(false);
-  const handleModalOpen = () => setOpenModal(true);
-  const handleModalClose = () => {
-    setOpenModal(false);
-    setModalBody(<></>);
-  };
+  useEffect(() => {
+    let ignore = false;
+    const hadUser = Boolean(user.userId);
+    fetch(`${SERVER_URL}/session`, { credentials: 'include' })
+      .then(async (response) => {
+        if (ignore) {
+          return;
+        }
+        if (response.ok) {
+          const session = (await response.json()) as { id: number; userName: string; isAdmin: boolean };
+          dispatch(userLogged({ userId: session.id, userName: session.userName }));
+          dispatch(userIsAdmin(Boolean(session.isAdmin)));
+          return;
+        }
+        if (response.status === 401 && hadUser) {
+          dispatch(userLoggedOut());
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      ignore = true;
+    };
+  }, [dispatch, user.userId]);
+  const [modal, setModal] = useState<ModalState | null>(null);
+  const isOpenModal = modal !== null;
+  const handleModalOpen = (next: ModalState) => setModal(next);
+  const handleModalClose = () => setModal(null);
 
   return (
     <BrowserRouter>
-      <ModalContext.Provider value={{ isOpenModal, handleModalOpen, handleModalClose, setModalBody }}>
-        {isOpenModal && <ModalComponent open={isOpenModal}>{modalBody}</ModalComponent>}
+      <ModalContext.Provider value={{ isOpenModal, handleModalOpen, handleModalClose }}>
+        {modal && (
+          <ModalComponent open={isOpenModal}>
+            <ModalBody modal={modal} onClose={handleModalClose} />
+          </ModalComponent>
+        )}
         <Header isUser={!!user.userName} user={user} />
-        <Routes>
-          <Route element={isUser ? <Main /> : <LogIn />}>
-            <Route path="/" element={isAdmin && user ? <AdminHomePage /> : <WorkerHomePage user={user} />} />
-            {/* <Route path="work" element={<Work />} /> */}
-            <Route
-              path="report"
-              element={
-                <AdminRoute isAdmin={isAdmin}>
-                  <Report />
-                </AdminRoute>
-              }
-            />
-            <Route
-              path="payments"
-              element={
-                <AdminRoute isAdmin={isAdmin}>
-                  <Payments />
-                </AdminRoute>
-              }
-            />
-            <Route
-              path="notifications"
-              element={
-                <AdminRoute isAdmin={isAdmin}>
-                  <Notifications />
-                </AdminRoute>
-              }
-            />
-            <Route
-              path="settings"
-              element={
-                <AdminRoute isAdmin={isAdmin} forWorker={<WorkerSettings />}>
-                  <Settings />
-                </AdminRoute>
-              }
-            />
-          </Route>
-          <Route path="*" element={<Navigate to="/" replace />}></Route>
-        </Routes>
+        <Suspense fallback={<Loader />}>
+          <Routes>
+            <Route element={isUser ? <Main /> : <LogIn />}>
+              <Route path="/" element={isAdmin && user ? <AdminHomePage /> : <WorkerHomePage user={user} />} />
+              <Route
+                path="report"
+                element={
+                  <AdminRoute isAdmin={isAdmin}>
+                    <Report />
+                  </AdminRoute>
+                }
+              />
+              <Route
+                path="payments"
+                element={
+                  <AdminRoute isAdmin={isAdmin}>
+                    <Payments />
+                  </AdminRoute>
+                }
+              />
+              <Route
+                path="notifications"
+                element={
+                  <AdminRoute isAdmin={isAdmin}>
+                    <Notifications />
+                  </AdminRoute>
+                }
+              />
+              <Route
+                path="settings"
+                element={
+                  <AdminRoute isAdmin={isAdmin} forWorker={<WorkerSettings />}>
+                    <Settings />
+                  </AdminRoute>
+                }
+              />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />}></Route>
+          </Routes>
+        </Suspense>
       </ModalContext.Provider>
     </BrowserRouter>
   );

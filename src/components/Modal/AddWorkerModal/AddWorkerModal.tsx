@@ -1,6 +1,7 @@
-import { Box, Typography, TextField, Button, Stack, Divider } from '@mui/material';
+import { Alert, Box, Typography, TextField, Button, Stack, Divider } from '@mui/material';
 import { useState } from 'react';
 import { useAddWorkerMutation } from '@/features/users/usersSlice';
+import { getApiErrorMessage } from '@/utils/apiError';
 
 interface IAddWorkerModal {
   onClose: () => void;
@@ -13,6 +14,7 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
   const [loginErrorMessage, setLoginErrorMessage] = useState('');
   const [passwordError, setPasswordError] = useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = useState('');
+  const [submitError, setSubmitError] = useState('');
   const [addWorker] = useAddWorkerMutation();
   const handleChangeName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setWorkerName(e.target.value);
@@ -41,9 +43,12 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
       password: workerPass,
     };
 
-    await addWorker(newWorker).then(() => {
+    try {
+      await addWorker(newWorker).unwrap();
       onClose();
-    });
+    } catch (error) {
+      setSubmitError(getApiErrorMessage(error));
+    }
   };
   return (
     <Box
@@ -85,6 +90,11 @@ export function AddWorkerModal({ onClose }: IAddWorkerModal) {
             error={passwordError}
             helperText={passwordErrorMessage}></TextField>
         </Stack>
+        {submitError && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {submitError}
+          </Alert>
+        )}
         <Stack spacing={2} direction="column">
           <Button variant="contained" color="primary" onClick={handleCreateWorker}>
             Создать аккаунт

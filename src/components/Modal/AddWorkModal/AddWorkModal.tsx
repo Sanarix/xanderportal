@@ -1,5 +1,6 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useContext } from 'react';
 import {
+  Alert,
   Box,
   FormControl,
   InputLabel,
@@ -18,10 +19,12 @@ import { IProduct } from '@/types';
 
 import './AddWorkModal.css';
 import { useGetProductsQuery } from '@/features/products/productsSlice';
+import { getApiErrorMessage } from '@/utils/apiError';
 
 export function AddWorkModal({ user }: AddWorkModalProps) {
   const [currentProduct, setCurrentProduct] = useState('');
   const [quantity, setQuantity] = useState('');
+  const [submitError, setSubmitError] = useState('');
   const { handleModalClose } = useContext(ModalContext);
   const [addCompletedWork] = useAddCompletedWorkMutation();
   const { data } = useGetProductsQuery(null);
@@ -37,7 +40,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
   async function addWork(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const target = e.currentTarget;
-    const selectedProduct: IProduct | undefined = data.find((product: IProduct) => {
+    const selectedProduct: IProduct | undefined = data?.find((product: IProduct) => {
       return product.product_name === currentProduct;
     });
 
@@ -49,9 +52,12 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
       count: getNumberValue(target.quantity.value),
     };
 
-    await addCompletedWork(productInfo).then(() => {
+    try {
+      await addCompletedWork(productInfo).unwrap();
       handleModalClose();
-    });
+    } catch (error) {
+      setSubmitError(getApiErrorMessage(error));
+    }
   }
 
   return (
@@ -85,6 +91,7 @@ export function AddWorkModal({ user }: AddWorkModalProps) {
               value={quantity}></TextField>
           </FormControl>
           {/* <input name="quantity" type="number" placeholder="Количество" /> */}
+          {submitError && <Alert severity="error">{submitError}</Alert>}
           <Button sx={{ height: '3em' }} variant="contained" type="submit">
             Добавить
           </Button>

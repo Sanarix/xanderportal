@@ -10,10 +10,12 @@ import MuiCard from '@mui/material/Card';
 import { styled } from '@mui/material/styles';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { Alert } from '@mui/material';
+import { Alert, IconButton, InputAdornment } from '@mui/material';
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useAppDispatch } from '../../app/hooks';
-import { useLazyCheckIsAdminQuery, useLoginMutation, userIsAdmin, userLogged } from '../../features/auth/authSlice';
-import { Loader } from 'components/Loader';
+import { useLoginMutation, userIsAdmin, userLogged } from '../../features/auth/authSlice';
+import { getApiErrorMessage } from '@/utils/apiError';
 
 const Card = styled(MuiCard)(({ theme }) => ({
   display: 'flex',
@@ -64,71 +66,22 @@ export function LogIn() {
   const [login, { isLoading }] = useLoginMutation();
   const [userName, setUserName] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-  const [checkIsAdminTrigger] = useLazyCheckIsAdminQuery();
-
-  //TODO Продумать логику просмотра данных
-  // в локальном хранилище перед отправкой запроса
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (passwordError) {
-      return;
-    }
-
-    const body = {
-      userName,
-      password,
-    };
-
-    try {
-      const result = await login(body).unwrap();
-
-      if (!result.isAuth) {
-        setAuthError(true);
-        setAuthErrorMessage(result.errorMessage);
-        return;
-      }
-
-      const currentUser = {
-        userId: result.user.id,
-        userName: result.user.userName,
-        password: result.user.password,
-      };
-
-      await checkIsAdminTrigger({
-        userName: currentUser.userName,
-        password: currentUser.password,
-      }).then((result) => {
-        dispatch(userIsAdmin(Boolean(result.data.isAdmin)));
-      });
-
-      dispatch(userLogged(currentUser));
-      localStorage.setItem('currentUser', JSON.stringify(currentUser));
-
-      if (result.isAuth) {
-        navigate('/');
-      }
-    } catch (error) {
-      throw new Error("Can't set logged user");
-    }
-  };
 
   const validateInputs = () => {
-    const login = document.getElementById('login') as HTMLInputElement;
-    const password = document.getElementById('password') as HTMLInputElement;
-
     let isValid = true;
 
-    if (login.value.length < 1) {
+    if (userName.trim().length < 1) {
       setLoginError(true);
       setLoginErrorMessage('Имя пользователя не может быть меньше 1 символа');
+      isValid = false;
     } else {
       setLoginError(false);
       setLoginErrorMessage('');
     }
 
-    if (!password.value || password.value.length < 5) {
+    if (password.length < 5) {
       setPasswordError(true);
       setPasswordErrorMessage('Пароль не может быть меньше 5 символов.');
       isValid = false;
@@ -138,6 +91,31 @@ export function LogIn() {
     }
 
     return isValid;
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!validateInputs()) {
+      return;
+    }
+
+    try {
+      const result = await login({ userName, password }).unwrap();
+
+      if (!result.isAuth || !result.user) {
+        setAuthError(true);
+        setAuthErrorMessage(result.errorMessage || 'Неверное имя или пароль');
+        return;
+      }
+
+      dispatch(userLogged({ userId: result.user.id, userName: result.user.userName }));
+      dispatch(userIsAdmin(Boolean(result.user.isAdmin)));
+      localStorage.removeItem('currentUser');
+      navigate('/');
+    } catch (error) {
+      setAuthError(true);
+      setAuthErrorMessage(getApiErrorMessage(error, 'Не удалось войти. Проверьте соединение и попробуйте ещё раз.'));
+    }
   };
 
   return (
@@ -193,7 +171,7 @@ export function LogIn() {
                 name="password"
                 data-testid="password"
                 placeholder="••••••"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 id="password"
                 autoComplete="current-password"
                 required
@@ -202,13 +180,29 @@ export function LogIn() {
                 color={passwordError ? 'error' : 'primary'}
                 value={password}
                 onChange={(e) => setPassword(e.currentTarget.value)}
+                slotProps={{
+                  input: {
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconButton
+                          type="button"
+                          aria-label={showPassword ? 'Скрыть пароль' : 'Показать пароль'}
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          onMouseDown={(event) => event.preventDefault()}
+                          edge="end">
+                          {showPassword ? <VisibilityOff /> : <Visibility />}
+                        </IconButton>
+                      </InputAdornment>
+                    ),
+                  },
+                }}
                 onFocus={() => {
                   setAuthError(false);
                   setAuthErrorMessage('');
                 }}
               />
             </FormControl>
-            <Button type="submit" fullWidth variant="contained" onClick={validateInputs} disabled={isLoading}>
+            <Button type="submit" fullWidth variant="contained" disabled={isLoading}>
               Войти
             </Button>
           </Box>

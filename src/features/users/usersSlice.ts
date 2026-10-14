@@ -1,16 +1,34 @@
 import { apiSlice } from '@/app/api';
+import { IWorker } from '@/types';
+
+interface NewWorker {
+  userName: string;
+  password: string;
+}
+
+interface EditedWorker {
+  userId: number;
+  userName: string | undefined;
+  password: string | undefined;
+}
+
+interface ChangePasswordRequest {
+  oldPassword: string;
+  newPassword: string;
+  userId: number | null;
+}
 
 export const apiSliceWithWorkersList = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
-    getWorkersList: builder.query({
+    getWorkersList: builder.query<IWorker[], null>({
       query: () => ({
         url: '/users/workers',
         method: 'GET',
       }),
       providesTags: ['Workers'],
     }),
-    addWorker: builder.mutation({
+    addWorker: builder.mutation<unknown, NewWorker>({
       query: (newWorker) => ({
         url: '/users/addWorker',
         method: 'POST',
@@ -18,7 +36,7 @@ export const apiSliceWithWorkersList = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Workers'],
     }),
-    editWorker: builder.mutation({
+    editWorker: builder.mutation<unknown, EditedWorker>({
       query: (worker) => ({
         url: '/users/editWorker',
         method: 'PUT',
@@ -26,14 +44,14 @@ export const apiSliceWithWorkersList = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ['Workers'],
     }),
-    deleteWorker: builder.mutation({
+    deleteWorker: builder.mutation<unknown, number>({
       query: (workerId) => ({
         url: `/users/deleteUser/${workerId}`,
         method: 'DELETE',
       }),
       invalidatesTags: ['Workers'],
     }),
-    changePassword: builder.mutation({
+    changePassword: builder.mutation<unknown, ChangePasswordRequest>({
       query: (body) => ({
         url: '/users/changePassword',
         method: 'PUT',

@@ -5,6 +5,7 @@ export const apiSlice = createApi({
   reducerPath: `api`,
   baseQuery: fetchBaseQuery({
     baseUrl: `${SERVER_URL}`,
+    credentials: 'include',
   }),
   tagTypes: ['Auth', 'Product', 'Debt', 'Workers'],
   endpoints: () => ({}),

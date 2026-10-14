@@ -68,6 +68,9 @@
       "api/*": [
         "src/api/*"
       ],
+      "constants/*" : [
+        "src/constants"
+      ],
       "@/*" : [
         "src/*"
       ]
