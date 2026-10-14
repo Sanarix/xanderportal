@@ -4,13 +4,14 @@ import PersonIcon from '@mui/icons-material/Person';
 import React from 'react';
 import { userLoggedOut } from '../../features/auth/authSlice';
 import { useAppDispatch } from '../../app/hooks';
-import { SERVER_URL } from '@/constants';
 import { UserInfoProps } from './UserInfo.types';
 
 const UserInfo = React.memo(({ userName }: UserInfoProps) => {
   const dispatch = useAppDispatch();
   function disconnect() {
-    void fetch(`${SERVER_URL}/logout`, { method: 'POST', credentials: 'include' }).catch(() => undefined);
+    void fetch(`${process.env.APP_SERVER_URL}/logout`, { method: 'POST', credentials: 'include' }).catch(
+      () => undefined
+    );
     dispatch(userLoggedOut());
     localStorage.removeItem('currentUser');
   }

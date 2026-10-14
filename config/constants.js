@@ -35,6 +35,9 @@ module.exports = {
   package: resolveApp('package.json'),
   nodeModules: resolveApp('node_modules'),
   tsConfig: resolveApp('tsconfig.json'),
+  jsConfig: resolveApp('jsconfig.json'),
+  postCSS: resolveApp('postcss.config.js'),
+  svgo: resolveApp('svgo.config.js'),
   webpackCache: resolveApp('node_modules/.cache'),
   publicUrlOrPath,
 };

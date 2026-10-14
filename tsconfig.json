@@ -24,14 +24,10 @@
     "strictNullChecks": true,
     "target": "es2017",
     "types": [
-      "@testing-library/cypress",
       "@testing-library/jest-dom",
       "@testing-library/react",
-      "cypress",
       "jest",
-      "node",
-      "webpack-env",
-      "reflect-metadata"
+      "node"
     ],
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
@@ -50,9 +46,6 @@
       "assets/*": [
         "src/assets/*"
       ],
-      "constants/*": [
-        "src/constants/*"
-      ],
       "components/*": [
         "src/components/*"
       ],
@@ -67,9 +60,6 @@
       ],
       "api/*": [
         "src/api/*"
-      ],
-      "constants/*" : [
-        "src/constants"
       ],
       "@/*" : [
         "src/*"

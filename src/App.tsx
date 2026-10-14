@@ -10,7 +10,6 @@ import { Header, ModalComponent } from './components';
 import { ModalBody } from './components/Modal/ModalBody';
 import { useAppDispatch, useAppSelector } from './app/hooks';
 import { userIsAdmin, userLogged, userLoggedOut } from './features/auth/authSlice';
-import { SERVER_URL } from '@/constants';
 import { AdminRoute } from '@/components/AdminRoute';
 import { Loader } from '@/components/Loader';
 
@@ -43,7 +42,7 @@ function App() {
   useEffect(() => {
     let ignore = false;
     const hadUser = Boolean(user.userId);
-    fetch(`${SERVER_URL}/session`, { credentials: 'include' })
+    fetch(`${process.env.APP_SERVER_URL}/session`, { credentials: 'include' })
       .then(async (response) => {
         if (ignore) {
           return;
