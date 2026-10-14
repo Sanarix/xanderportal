@@ -2,15 +2,17 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import { Typography, Grid2 } from '@mui/material';
 import PersonIcon from '@mui/icons-material/Person';
 import React from 'react';
-import { userIsAdmin, userLoggedOut } from '../../features/auth/authSlice';
+import { userLoggedOut } from '../../features/auth/authSlice';
 import { useAppDispatch } from '../../app/hooks';
 import { UserInfoProps } from './UserInfo.types';
 
 const UserInfo = React.memo(({ userName }: UserInfoProps) => {
   const dispatch = useAppDispatch();
   function disconnect() {
+    void fetch(`${process.env.APP_SERVER_URL}/logout`, { method: 'POST', credentials: 'include' }).catch(
+      () => undefined
+    );
     dispatch(userLoggedOut());
-    dispatch(userIsAdmin(false));
     localStorage.removeItem('currentUser');
   }
   return (

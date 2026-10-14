@@ -4,7 +4,6 @@ describe('-> Тест AuthSlice', () => {
   const initialState = {
     userId: null,
     userName: '',
-    password: '',
     isAdmin: false,
   };
 
@@ -13,25 +12,23 @@ describe('-> Тест AuthSlice', () => {
   });
 
   test('Обновляет состояние при userLogged', () => {
-    const payload = { userId: 1, userName: 'John', password: '12345' };
+    const payload = { userId: 1, userName: 'John' };
     const newState = authReducer(initialState, userLogged(payload));
     expect(newState).toEqual({
       ...initialState,
       userId: 1,
       userName: 'John',
-      password: '12345',
     });
   });
 
-  test('Очищает userName при userLoggedOut', () => {
+  test('Очищает сессию при userLoggedOut', () => {
     const state = {
       userId: 1,
       userName: 'John',
-      password: '12345',
-      isAdmin: false,
+      isAdmin: true,
     };
     const newState = authReducer(state, userLoggedOut());
-    expect(newState.userName).toBe('');
+    expect(newState).toEqual(initialState);
   });
 
   test('Обновляет isAdmin при userIsAdmin', () => {

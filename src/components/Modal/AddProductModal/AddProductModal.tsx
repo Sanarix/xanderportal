@@ -1,6 +1,7 @@
-import { Box, Typography, TextField, Button, Stack, Divider } from '@mui/material';
+import { Alert, Box, Typography, TextField, Button, Stack, Divider } from '@mui/material';
 import { useState } from 'react';
 import { useAddProductMutation } from '@/features/products/productsSlice';
+import { getApiErrorMessage } from '@/utils/apiError';
 
 interface IAddProductModal {
   onClose: () => void;
@@ -12,6 +13,7 @@ export function AddProductModal({ onClose }: IAddProductModal) {
   const [addProduct] = useAddProductMutation();
   const [productError, setProductError] = useState(false);
   const [productErrorMessage, setProductErrorMessage] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
   const handleChangeName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setProductName(e.target.value);
@@ -39,9 +41,12 @@ export function AddProductModal({ onClose }: IAddProductModal) {
       productName,
       productPrice,
     };
-    await addProduct(product).then(() => {
+    try {
+      await addProduct(product).unwrap();
       onClose();
-    });
+    } catch (error) {
+      setSubmitError(getApiErrorMessage(error));
+    }
   };
 
   return (
@@ -82,6 +87,11 @@ export function AddProductModal({ onClose }: IAddProductModal) {
             onChange={handleChangePrice}
             type="number"></TextField>
         </Stack>
+        {submitError && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {submitError}
+          </Alert>
+        )}
         <Stack spacing={2} direction="column">
           <Button variant="contained" color="primary" onClick={handleAddProduct}>
             Создать продукт

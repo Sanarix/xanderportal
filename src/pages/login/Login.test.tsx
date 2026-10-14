@@ -26,7 +26,7 @@ jest.mock('@/features/auth/authSlice', () => ({
       unwrap: () =>
         Promise.resolve({
           isAuth: true,
-          user: { id: 1, userName: 'Иван', password: '12345' },
+          user: { id: 1, userName: 'Иван', isAdmin: true },
           isAdmin: true,
         }),
     })),
@@ -45,10 +45,8 @@ describe('-> Тест LogIn', () => {
       </Provider>
     );
 
-    const loginField = screen.getByTestId('login');
-    const passwordField = screen.getByTestId('password');
-    await userEvent.type(loginField, 'Иван');
-    await userEvent.type(passwordField, '12345');
+    await userEvent.type(screen.getByLabelText('Логин'), 'Иван');
+    await userEvent.type(screen.getByLabelText('Пароль'), '12345');
     fireEvent.click(screen.getByText('Войти'));
 
     await waitFor(() => {
@@ -66,12 +64,30 @@ describe('-> Тест LogIn', () => {
         </MemoryRouter>
       </Provider>
     );
-    const passwordField = screen.getByTestId('password');
-    await userEvent.type(passwordField, '12345');
+    await userEvent.type(screen.getByLabelText('Пароль'), '12345');
     fireEvent.click(screen.getByText('Войти'));
     await waitFor(() => {
       expect(screen.getByText(/Имя пользователя не может быть меньше/)).toBeInTheDocument();
     });
+  });
+
+  test('Иконка глаза показывает и скрывает пароль', async () => {
+    render(
+      <Provider store={store}>
+        <MemoryRouter>
+          <LogIn />
+        </MemoryRouter>
+      </Provider>
+    );
+
+    const passwordField = screen.getByLabelText('Пароль');
+    expect(passwordField).toHaveAttribute('type', 'password');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Показать пароль' }));
+    expect(passwordField).toHaveAttribute('type', 'text');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Скрыть пароль' }));
+    expect(passwordField).toHaveAttribute('type', 'password');
   });
 
   test('При коротком пароле показывает ошибку', async () => {
@@ -82,8 +98,7 @@ describe('-> Тест LogIn', () => {
         </MemoryRouter>
       </Provider>
     );
-    const passwordField = screen.getByTestId('password');
-    await userEvent.type(passwordField, '123');
+    await userEvent.type(screen.getByLabelText('Пароль'), '123');
     fireEvent.click(screen.getByText('Войти'));
     await waitFor(() => {
       expect(screen.getByText(/Пароль не может быть меньше/)).toBeInTheDocument();

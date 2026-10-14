@@ -1,9 +1,21 @@
 import { apiSlice } from '@/app/api';
+import { IProduct } from '@/types';
+
+interface EditedProduct {
+  productId: number;
+  productName: string | undefined;
+  productPrice: number | undefined;
+}
+
+interface NewProduct {
+  productName: string;
+  productPrice: string;
+}
 
 export const apiSliceWithProducts = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
-    getProducts: builder.query({
+    getProducts: builder.query<IProduct[], null>({
       query: () => ({
         url: '/products',
         method: 'GET',
@@ -11,7 +23,7 @@ export const apiSliceWithProducts = apiSlice.injectEndpoints({
       providesTags: ['Product'],
     }),
 
-    addProduct: builder.mutation({
+    addProduct: builder.mutation<unknown, NewProduct>({
       query: (product) => ({
         url: 'products/add',
         method: 'POST',
@@ -20,7 +32,7 @@ export const apiSliceWithProducts = apiSlice.injectEndpoints({
       invalidatesTags: ['Product'],
     }),
 
-    editProduct: builder.mutation({
+    editProduct: builder.mutation<unknown, EditedProduct>({
       query: (product) => ({
         url: `/products/edit`,
         method: 'PUT',
@@ -29,7 +41,7 @@ export const apiSliceWithProducts = apiSlice.injectEndpoints({
       invalidatesTags: ['Product'],
     }),
 
-    deleteProduct: builder.mutation({
+    deleteProduct: builder.mutation<unknown, number>({
       query: (productId) => ({
         url: `/products/delete/${productId}`,
         method: 'DELETE',

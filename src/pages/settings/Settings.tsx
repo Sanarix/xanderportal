@@ -24,36 +24,38 @@ import { useContext } from 'react';
 import { IWorker } from '@/types/user';
 import { IProduct } from '@/types/item';
 import { ModalContextProps } from '@/types/modal';
-import { EditProductModal, AddProductModal, AddWorkerModal, EditWorkerModal } from '@/components/Modal';
 import { useGetWorkersListQuery } from '@/features/users/usersSlice';
 import { useGetProductsQuery } from '@/features/products/productsSlice';
 import { ModalContext } from '@/App';
 
+const settingsTableSx = {
+  height: 'auto',
+  '& .MuiTableBody-root .MuiTableRow-root:last-child .MuiTableCell-root': {
+    borderBottom: 0,
+  },
+};
+
 export function Settings() {
   const { data: workers } = useGetWorkersListQuery(null);
   const { data: products } = useGetProductsQuery(null);
-  const { handleModalOpen, handleModalClose, setModalBody }: ModalContextProps = useContext(ModalContext);
+  const { handleModalOpen }: ModalContextProps = useContext(ModalContext);
   const handleOpenAddProductModal = () => {
-    setModalBody(<AddProductModal onClose={handleModalClose} />);
-    handleModalOpen();
+    handleModalOpen({ type: 'addProduct' });
   };
 
   const handleEditProduct = (product: IProduct) => {
-    setModalBody(<EditProductModal product={product} onClose={handleModalClose} />);
-    handleModalOpen();
+    handleModalOpen({ type: 'editProduct', product });
   };
 
   const handleOpenAddWorkerModal = () => {
-    setModalBody(<AddWorkerModal onClose={handleModalClose} />);
-    handleModalOpen();
+    handleModalOpen({ type: 'addWorker' });
   };
 
   const handleOpenEditWorkerModal = (worker: IWorker) => {
-    setModalBody(<EditWorkerModal worker={worker} onClose={handleModalClose} />);
-    handleModalOpen();
+    handleModalOpen({ type: 'editWorker', worker });
   };
   return (
-    <Paper>
+    <Paper sx={{ mb: 4 }}>
       <Accordion>
         <AccordionSummary expandIcon={<ExpandMoreIcon />}>
           <Typography variant="h4">Рабочие</Typography>
@@ -69,7 +71,7 @@ export function Settings() {
           </ListItem>
           <Divider />
           <TableContainer>
-            <Table>
+            <Table sx={settingsTableSx}>
               <TableHead>
                 <TableRow>
                   <TableCell align="center">Логин</TableCell>
@@ -87,7 +89,7 @@ export function Settings() {
                         <TableCell align="center">
                           <IconButton
                             edge="end"
-                            aria-label="comments"
+                            aria-label="Редактировать"
                             onClick={() => handleOpenEditWorkerModal(worker)}>
                             <EditIcon />
                           </IconButton>
@@ -117,7 +119,7 @@ export function Settings() {
             <Divider />
           </List>
           <TableContainer>
-            <Table>
+            <Table sx={settingsTableSx}>
               <TableHead>
                 <TableRow>
                   <TableCell align="center">Название продукта</TableCell>
@@ -134,7 +136,7 @@ export function Settings() {
                         <TableCell align="center">{product.price}</TableCell>
                         <TableCell align="center">
                           {' '}
-                          <IconButton edge="end" aria-label="comments" onClick={() => handleEditProduct(product)}>
+                          <IconButton edge="end" aria-label="Редактировать" onClick={() => handleEditProduct(product)}>
                             <EditIcon />
                           </IconButton>
                         </TableCell>

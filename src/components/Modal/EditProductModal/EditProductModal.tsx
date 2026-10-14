@@ -1,7 +1,8 @@
-import { Box, Button, Divider, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, Divider, Stack, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
 import { IProduct } from '@/types';
 import { useEditProductMutation, useDeleteProductMutation } from '@/features/products/productsSlice';
+import { getApiErrorMessage } from '@/utils/apiError';
 
 interface EditProductModalProps {
   product: IProduct;
@@ -17,6 +18,7 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
   });
   const [productError, setProductError] = useState(false);
   const [productErrorMessage, setProductErrorMessage] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
   const handleChangeProductName = (e: React.ChangeEvent<HTMLInputElement>) => {
     setProductName(e.target.value);
@@ -63,15 +65,21 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
       return;
     }
 
-    await editProduct(editedProduct).then(() => {
+    try {
+      await editProduct(editedProduct).unwrap();
       onClose();
-    });
+    } catch (error) {
+      setSubmitError(getApiErrorMessage(error));
+    }
   };
 
   const handleDeleteProduct = async (productId: number) => {
-    await deleteProduct(productId).then(() => {
+    try {
+      await deleteProduct(productId).unwrap();
       onClose();
-    });
+    } catch (error) {
+      setSubmitError(getApiErrorMessage(error));
+    }
   };
 
   return (
@@ -100,6 +108,11 @@ export function EditProductModal({ product, onClose }: EditProductModalProps) {
             onChange={handleChangeProductPrice}
             type="number"></TextField>
         </Stack>
+        {submitError && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {submitError}
+          </Alert>
+        )}
         <Stack spacing={2} direction="column">
           <Button variant="contained" color="primary" onClick={handleEditProduct}>
             Сохранить изменения

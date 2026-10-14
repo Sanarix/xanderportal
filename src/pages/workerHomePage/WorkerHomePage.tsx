@@ -18,21 +18,18 @@ import { WorkerHomePageProps } from './WorkerHomePageProps.types';
 import { useGetTodayPlannerByUserIdQuery } from '@/features/planner/plannerSlice';
 import { ModalContext } from '@/App';
 import { ModalContextProps, IProduct } from '@/types';
-import { AddWorkModal, EditModal } from '@/components';
 
 export function WorkerHomePage({ user }: WorkerHomePageProps) {
-  const { handleModalOpen, setModalBody }: ModalContextProps = useContext(ModalContext);
+  const { handleModalOpen }: ModalContextProps = useContext(ModalContext);
   const mobileSettings = useMediaQuery('(max-width: 1024px)');
   const { data: userTodayPlanner = [] } = useGetTodayPlannerByUserIdQuery(user.userId);
 
   function openAddWorkModal() {
-    setModalBody(() => <AddWorkModal user={user} />);
-    handleModalOpen();
+    handleModalOpen({ type: 'addWork', user });
   }
 
   function openEditModal(editedItem: IProduct | undefined) {
-    setModalBody(() => <EditModal item={editedItem} />);
-    handleModalOpen();
+    handleModalOpen({ type: 'editWork', item: editedItem });
   }
 
   const handleClick = (id: number) => {
@@ -71,6 +68,8 @@ export function WorkerHomePage({ user }: WorkerHomePageProps) {
                         <TableCell align="center">
                           {Boolean(!line.is_calculated) && (
                             <Edit
+                              aria-label="Редактировать"
+                              role="button"
                               sx={{ position: 'relative, left: 20em', cursor: 'pointer' }}
                               onClick={() => {
                                 handleClick(line.id);

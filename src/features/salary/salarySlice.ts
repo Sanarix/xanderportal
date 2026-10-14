@@ -4,21 +4,21 @@ import { apiSlice } from '@/app/api';
 export const apiSliceWithSalary = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
-    calculateSalary: builder.mutation({
+    calculateSalary: builder.mutation<unknown, null>({
       query: () => ({
         url: '/salary/calculateSalary',
         method: 'PUT',
       }),
       invalidatesTags: ['Debt', 'Workers'],
     }),
-    getDebt: builder.query({
+    getDebt: builder.query<{ salary: number }, null>({
       query: () => ({
         url: '/salary/debt',
         method: 'GET',
       }),
       providesTags: ['Debt'],
     }),
-    updateDebts: builder.mutation({
+    updateDebts: builder.mutation<unknown, { workerId: number; amount: number }[]>({
       query: (transactions) => ({
         url: '/salary/updateDebts',
         method: 'POST',

@@ -1,7 +1,8 @@
-import { Box, Button, Divider, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, Divider, Stack, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
 import { IWorker } from '@/types/user';
 import { useEditWorkerMutation, useDeleteWorkerMutation } from '@/features/users/usersSlice';
+import { getApiErrorMessage } from '@/utils/apiError';
 
 interface IEditWorkerModalProps {
   worker: IWorker;
@@ -10,12 +11,13 @@ interface IEditWorkerModalProps {
 
 export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
   const [workerName, setWorkerName] = useState(worker.userName);
-  const [workerPass, setWorkerPass] = useState(worker.password);
+  const [workerPass, setWorkerPass] = useState(worker.password ?? '');
   const [changedFields, setChangedFields] = useState<{ name: boolean; pass: boolean }>({ name: false, pass: false });
   const [loginError, setLoginError] = useState(false);
   const [loginErrorMessage, setLoginErrorMessage] = useState('');
   const [passwordError, setPasswordError] = useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = useState('');
+  const [submitError, setSubmitError] = useState('');
   const [editWorker] = useEditWorkerMutation();
   const [deleteWorker] = useDeleteWorkerMutation();
   const handleChangeWorkerName = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -68,15 +70,21 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
       return;
     }
 
-    await editWorker(editedWorker).then(() => {
+    try {
+      await editWorker(editedWorker).unwrap();
       onClose();
-    });
+    } catch (error) {
+      setSubmitError(getApiErrorMessage(error));
+    }
   };
 
   const handleDeleteWorker = async (worker: IWorker) => {
-    await deleteWorker(worker.id).then(() => {
+    try {
+      await deleteWorker(worker.id).unwrap();
       onClose();
-    });
+    } catch (error) {
+      setSubmitError(getApiErrorMessage(error));
+    }
   };
   return (
     <Box
@@ -119,6 +127,11 @@ export function EditWorkerModal({ worker, onClose }: IEditWorkerModalProps) {
             value={workerPass}
             onChange={handleChangeWorkerPass}></TextField>
         </Stack>
+        {submitError && (
+          <Alert severity="error" sx={{ mb: 2 }}>
+            {submitError}
+          </Alert>
+        )}
         <Stack spacing={2} direction="column">
           <Button variant="contained" color="primary" onClick={() => handleEditWorker(worker)}>
             Сохранить изменения
