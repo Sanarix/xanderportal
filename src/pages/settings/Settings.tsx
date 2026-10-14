@@ -70,7 +70,7 @@ export function Settings() {
             </ListItemText>
           </ListItem>
           <Divider />
-          <TableContainer sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}>
+          <TableContainer>
             <Table sx={settingsTableSx}>
               <TableHead>
                 <TableRow>
@@ -118,7 +118,7 @@ export function Settings() {
             </ListItem>
             <Divider />
           </List>
-          <TableContainer sx={{ border: 1, borderColor: 'divider', borderRadius: 1 }}>
+          <TableContainer>
             <Table sx={settingsTableSx}>
               <TableHead>
                 <TableRow>
