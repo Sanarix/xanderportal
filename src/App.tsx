@@ -1,6 +1,7 @@
 import './App.css';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useEffect, useState, createContext, lazy, Suspense } from 'react';
+import { Box } from '@mui/material';
 import { ModalContextProps, ModalState } from './types';
 import { LogIn } from './pages/login';
 import { Main } from './pages/main';
@@ -38,10 +39,11 @@ function App() {
   const user = useAppSelector((state) => state.auth);
   const isAdmin = useAppSelector((state) => state.auth.isAdmin);
   const isUser = !!user.userName;
+  const [isSessionPending, setIsSessionPending] = useState(true);
+  const [modal, setModal] = useState<ModalState | null>(null);
 
   useEffect(() => {
     let ignore = false;
-    const hadUser = Boolean(user.userId);
     fetch(`${process.env.APP_SERVER_URL}/session`, { credentials: 'include' })
       .then(async (response) => {
         if (ignore) {
@@ -53,19 +55,32 @@ function App() {
           dispatch(userIsAdmin(Boolean(session.isAdmin)));
           return;
         }
-        if (response.status === 401 && hadUser) {
+        if (response.status === 401) {
           dispatch(userLoggedOut());
         }
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => {
+        if (!ignore) {
+          setIsSessionPending(false);
+        }
+      });
     return () => {
       ignore = true;
     };
-  }, [dispatch, user.userId]);
-  const [modal, setModal] = useState<ModalState | null>(null);
+  }, [dispatch]);
+
   const isOpenModal = modal !== null;
   const handleModalOpen = (next: ModalState) => setModal(next);
   const handleModalClose = () => setModal(null);
+
+  if (isSessionPending) {
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100dvh' }}>
+        <Loader />
+      </Box>
+    );
+  }
 
   return (
     <BrowserRouter>
