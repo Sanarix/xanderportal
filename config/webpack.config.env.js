@@ -36,6 +36,11 @@ dotenvFiles.forEach((dotenvFile) => {
   }
 });
 
+// Production calls the same origin. Vercel rewrites /api to the backend.
+if (NODE_ENV === 'production' && !process.env.APP_SERVER_URL) {
+  process.env.APP_SERVER_URL = '/api';
+}
+
 // We support resolving modules according to `NODE_PATH`.
 // This lets you use absolute paths in imports inside large monorepos:
 // https://github.com/facebook/create-react-app/issues/253.
